@@ -1,7 +1,7 @@
 # Data security team tech time
 
 Practical, shared learning about data security and compliance. This repository
-is a curriculum scaffold: **all twelve modules are planned; no real labs,
+is a curriculum scaffold: **all thirteen modules are planned; no real labs,
 deployable exercises, or product-validation results are available yet.**
 
 Start with [START-HERE](START-HERE.md). Authors should read
@@ -20,6 +20,7 @@ replace repository setup or establish that access controls are configured:
 No setup URL was supplied in the original notice. An authorized administrator
 must locate the repository's approved setup process; do not guess a URL.
 
+---
 ## Catalogue
 
 Order is for navigation, not a claim about product dependencies. Abbreviated
@@ -32,6 +33,7 @@ scope must be confirmed against current public documentation during authoring.
 | [Purview DLP](Purview%20DLP/README.md) | Planned | None |
 | [Purview IRM](Purview%20IRM/README.md) | Planned | None |
 | [Purview MIP](Purview%20MIP/README.md) | Planned | None |
+| [Purview DSPM](Purview%20DSPM/README.md) | Planned | None |
 | [Agent 365 and Secure AI](Agent%20365%20and%20Secure%20AI/README.md) | Planned | None |
 | [Purview DSI](Purview%20DSI/README.md) | Planned | None |
 | [Purview DLM](Purview%20DLM/README.md) | Planned | None |
@@ -44,8 +46,9 @@ scope must be confirmed against current public documentation during authoring.
 <!-- catalogue:end -->
 
 [Lab Foundations](Lab%20Foundations/README.md) is an additional shared area,
-not a thirteenth product module.
+separate from the thirteen product and scenario modules.
 
+---
 ## Directory tree
 
 <!-- tree:start -->
@@ -61,6 +64,8 @@ not a thirteenth product module.
 |-- Purview IRM/
 |   `-- README.md
 |-- Purview MIP/
+|   `-- README.md
+|-- Purview DSPM/
 |   `-- README.md
 |-- Agent 365 and Secure AI/
 |   `-- README.md
@@ -92,6 +97,7 @@ not a thirteenth product module.
 |   |-- validate_content.py
 |   `-- test_validate_content.py
 `-- .github/
+    |-- CODEOWNERS
     |-- copilot-instructions.md
     |-- pull_request_template.md
     |-- ISSUE_TEMPLATE/
@@ -102,6 +108,7 @@ not a thirteenth product module.
 ```
 <!-- tree:end -->
 
+---
 ## Lab table of contents
 
 <!-- labs:start -->
@@ -111,6 +118,7 @@ No real labs yet. Add each real lab's landing-page link here when it exists.
 Lab additions must update the catalogue, this ToC, the tree's lab child node,
 the module table/order, and [START-HERE](START-HERE.md) phases and dependency map.
 
+---
 ## Release status
 
 Publication approval and the proposed MIT licence are **pending**. This
@@ -119,6 +127,10 @@ have been imported. There is intentionally no licence grant in this scaffold.
 Licensing is not disclosure authorization. Do not adapt or copy source material
 until its rights and disclosure approvals are recorded.
 
-Remote permissions, branch controls, and reviewer-team configuration have not
-been verified or activated by this scaffold. See the
-[admin checklist](GOVERNANCE.md#admin-activation-checklist).
+The dedicated contributor team's Write access has been verified.
+[CODEOWNERS](.github/CODEOWNERS) will request that team for review once the file
+is on the pull request's base branch, normally `main`. It does not grant access,
+approve changes or enforce merge protections. See
+[review automation](GOVERNANCE.md#what-is-automated) and the
+[admin checklist](GOVERNANCE.md#admin-activation-checklist) for the distinction
+between configured files and verified live controls.

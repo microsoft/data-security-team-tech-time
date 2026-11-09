@@ -2,7 +2,7 @@
 
 **Status: Planned shared area. Guidance only; no real labs are available.**
 
-This additional area supports all twelve modules. It is not a product module
+This additional area supports all thirteen modules. It is not a product module
 or a deployable environment. Product-specific prerequisites belong in each lab.
 
 ## Preparation checklist
@@ -22,6 +22,7 @@ Use safe simulation or audit-first modes only when supported and verified.
 Never assume retention or records changes are reversible. If cleanup cannot be
 demonstrated safely, redesign the exercise rather than conceal the limitation.
 
+---
 ## Synthetic fixture conventions
 
 Use `corp.contoso.com`, `<tenant>.onmicrosoft.com`, `<your-handle>`,
@@ -34,18 +35,21 @@ Create `screenshots/`, `sample-data/` or `template-repo/` only when an exercise
 has actual referenced assets. Keep proof and provenance portable within each lab.
 Never link or commit private source working folders.
 
+---
 ## Labs
 
 | Lab | Level | Lifecycle | Active time |
 | --- | --- | --- | --- |
 | None yet | Not assigned | Planned shared area | Not estimated |
 
+---
 ## Suggested order
 
 No shared exercise sequence is established. Future foundational labs should
 document reciprocal links to consuming labs without implying that every product
 requires the same preparation.
 
+---
 ## Contribute
 
 Stewards: unassigned; consent is required. Read

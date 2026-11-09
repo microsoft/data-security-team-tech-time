@@ -13,11 +13,16 @@ data boundaries and safe test modes against current documentation before authori
 | --- | --- | --- | --- |
 | None yet | Not assigned | Planned module | Not estimated |
 
+---
 ## Suggested order
 
 No lab sequence or product prerequisite is defined. Review
 [Lab Foundations](../Lab%20Foundations/README.md) for shared preparation guidance.
+For posture assessment across traditional and AI scenarios, see the separate
+[Purview DSPM](../Purview%20DSPM/README.md) planning area. This is a related
+topic, not a required prerequisite.
 
+---
 ## Contribute
 
 Stewards: unassigned; consent is required. Repository-wide contributions are

@@ -84,6 +84,12 @@ class MarkdownTests(unittest.TestCase):
         for forbidden in ("pull_request_target", "secrets.", "id-token:", "write-all", "contents: write"):
             self.assertNotIn(forbidden, workflow)
 
+    def test_codeowners_requests_the_contributor_team_for_all_files(self):
+        text = (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
+        rules = [line.strip() for line in text.splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        self.assertEqual(rules, ["* @microsoft/data-security-team-tech-time-contributors"])
+
 
 class LinkTests(unittest.TestCase):
     def setUp(self):
@@ -170,7 +176,7 @@ class RepositoryTests(unittest.TestCase):
         shutil.copytree(ROOT / "templates" / "Lab Authoring", self.root / "templates" / "Lab Authoring")
         root = (
             "# Fixture\n\nThis repository\n"
-            "is a curriculum scaffold: **all twelve modules are planned; no real labs,\n"
+            f"is a curriculum scaffold: **all {len(MODULES)} modules are planned; no real labs,\n"
             "deployable exercises, or product-validation results are available yet.**\n\n"
             "<!-- catalogue:start -->\n| Module | Status | Real labs |\n| --- | --- | --- |\n"
         )
@@ -219,7 +225,7 @@ class RepositoryTests(unittest.TestCase):
         self.replace("Purview DLP/README.md", "No lab sequence or product prerequisite is defined.",
                      "Begin with [Example Lab](Example%20Lab/README.md); no required lab prerequisites.")
         self.replace("README.md",
-                     "is a curriculum scaffold: **all twelve modules are planned; no real labs,\n"
+                     f"is a curriculum scaffold: **all {len(MODULES)} modules are planned; no real labs,\n"
                      "deployable exercises, or product-validation results are available yet.**",
                      "contains a synthetic draft navigation fixture; no product results are claimed.")
         self.replace("README.md", "| [Purview DLP](Purview%20DLP/README.md) | Planned | None |",
@@ -279,6 +285,16 @@ class RepositoryTests(unittest.TestCase):
     def test_missing_module_fails(self):
         (self.root / "Purview Audit" / "README.md").unlink()
         self.assert_failure("area index/title required")
+
+    def test_dspm_must_have_a_separate_catalogue_and_phase_entry(self):
+        self.assertIn("Purview DSPM", MODULES)
+        self.replace("README.md",
+                     "| [Purview DSPM](Purview%20DSPM/README.md) | Planned | None |\n", "")
+        self.replace("START-HERE.md",
+                     "| Plan | Synthetic | [Purview DSPM](Purview%20DSPM/README.md) | No labs |\n", "")
+        errors = Validator(self.root).run()
+        self.assertTrue(any("catalogue must list" in e for e in errors), errors)
+        self.assertTrue(any("missing area: Purview DSPM" in e for e in errors), errors)
 
     def test_catalogue_and_tree_drift_fail(self):
         self.replace("README.md", "|-- Purview DLP/", "|-- Unexpected/")

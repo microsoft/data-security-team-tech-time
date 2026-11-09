@@ -1,7 +1,8 @@
 # Repository authoring guidance
 
 Read README.md, START-HERE.md, CONTRIBUTING.md and GOVERNANCE.md before editing.
-Preserve the twelve exact module names and the additional Lab Foundations area.
+Preserve the thirteen module names, including Purview DSPM, and the additional
+Lab Foundations area.
 All initial modules are planned; templates are authoring examples, not real labs.
 Do not invent product acronym expansions, tested results, stewards or consent.
 

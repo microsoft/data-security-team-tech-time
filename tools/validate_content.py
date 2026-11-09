@@ -15,6 +15,7 @@ MODULES = (
     "Purview DLP",
     "Purview IRM",
     "Purview MIP",
+    "Purview DSPM",
     "Agent 365 and Secure AI",
     "Purview DSI",
     "Purview DLM",
@@ -394,7 +395,7 @@ class Validator:
         self.require(tree == self.files | self.dirs, "README.md", f"tree differs from files/directories: {sorted(tree ^ (self.files | self.dirs))}")
         catalogue_rows = table_rows(marked(root, "catalogue"))[1:]
         catalogue_links = [target for row in catalogue_rows for target in links(" | ".join(row))]
-        self.require(catalogue_links == [f"{area.replace(' ', '%20')}/README.md" for area in MODULES], "README.md", "catalogue must list the twelve exact modules in agreed order")
+        self.require(catalogue_links == [f"{area.replace(' ', '%20')}/README.md" for area in MODULES], "README.md", f"catalogue must list the {len(MODULES)} exact modules in agreed order")
         for area, row in zip(MODULES, catalogue_rows):
             expected = f"[{area}]({area.replace(' ', '%20')}/README.md)"
             self.require(len(row) == 3 and row[0] == expected, "README.md", f"catalogue label/columns must match {area}")

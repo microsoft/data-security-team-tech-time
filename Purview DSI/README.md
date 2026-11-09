@@ -13,11 +13,16 @@ Proposals should establish a supported scope before describing an exercise.
 | --- | --- | --- | --- |
 | None yet | Not assigned | Planned module | Not estimated |
 
+---
 ## Suggested order
 
 No lab sequence or product prerequisite is defined. Review
 [Lab Foundations](../Lab%20Foundations/README.md) for shared preparation guidance.
+For posture assessment and risk-reduction scenarios, see the separate
+[Purview DSPM](../Purview%20DSPM/README.md) planning area; it is not a required
+prerequisite.
 
+---
 ## Contribute
 
 Stewards: unassigned; consent is required. Repository-wide contributions are

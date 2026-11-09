@@ -5,7 +5,16 @@
 **Authoring example only, not a real curriculum lab.** Copy and customize this
 folder using [CONTRIBUTING](../../CONTRIBUTING.md); do not count it as a module lab.
 
-| Record | Value |
+**About this lab:** This table is the lab's information card, not a setup task
+for the learner. It explains the difficulty, what has been tested, and what is
+still unknown. Here, `draft` means not yet validated; stewards are people who
+agree to keep the lab current.
+
+**For authors:** Replace these example values before requesting review and
+update them after testing or changes. Keep `Not tested`, `Not collected` and
+`Unassigned` until you have evidence or consent; do not fill gaps with guesses.
+
+| Lab detail | This lab |
 | --- | --- |
 | Level | Beginner |
 | Lifecycle | draft |
