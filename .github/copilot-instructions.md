@@ -10,7 +10,9 @@ Follow the landing/step contracts in CONTRIBUTING.md and the example under
 templates/Lab Authoring. Explain why, expected evidence, least privilege, licensing,
 nonproduction authorization, costs, waits, cleanup and charge avoidance.
 Use synthetic data only. Keep lifecycle/provenance portable within each lab.
-Do not copy restricted source content or claim publication/MIT approval.
+Do not copy restricted source content or claim publication or licence approval.
+Follow LICENSING-PROPOSAL.md: proposed CC-BY-4.0 covers documentation, not code;
+software terms remain pending and copied material retains its source terms.
 Do not link Sources folders, create decorative empty asset folders, or invent URLs.
 Encode spaces and parentheses in relative Markdown destinations.
 

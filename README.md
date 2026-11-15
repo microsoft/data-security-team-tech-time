@@ -58,6 +58,8 @@ separate from the thirteen product and scenario modules.
 |-- START-HERE.md
 |-- CONTRIBUTING.md
 |-- GOVERNANCE.md
+|-- LICENSING-PROPOSAL.md
+|-- SECURITY.md
 |-- .gitignore
 |-- Purview DLP/
 |   `-- README.md
@@ -121,9 +123,14 @@ the module table/order, and [START-HERE](START-HERE.md) phases and dependency ma
 ---
 ## Release status
 
-Publication approval and the proposed MIT licence are **pending**. This
-independent Microsoft repository is not a fork, and no source labs or assets
-have been imported. There is intentionally no licence grant in this scaffold.
+The proposed documentation licence is **CC-BY-4.0**, replacing the earlier
+MIT proposal for documentation. See the [scoped licensing proposal](LICENSING-PROPOSAL.md)
+for code exclusions, source notices and decisions needed before adoption.
+Documentation licensing approval, separate software terms for repository-owned
+code, and publication approval remain **pending**.
+
+This independent Microsoft repository is not a fork, and no source labs or
+assets have been imported. There is intentionally no licence grant in this scaffold.
 Licensing is not disclosure authorization. Do not adapt or copy source material
 until its rights and disclosure approvals are recorded.
 

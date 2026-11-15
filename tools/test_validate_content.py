@@ -160,6 +160,9 @@ class RepositoryTests(unittest.TestCase):
             "# Contributing\n\n## Safety and evidence\n\nSynthetic fixture only.\n", encoding="utf-8")
         (self.root / "GOVERNANCE.md").write_text(
             "# Governance\n\n## Lifecycle and freshness\n\nSynthetic fixture only.\n", encoding="utf-8")
+        (self.root / "LICENSING-PROPOSAL.md").write_text(
+            "# Proposed documentation licensing\n\nSynthetic fixture only; no licence grant.\n",
+            encoding="utf-8")
         start = (
             "# Start\n\n**There are no real labs yet.**\n\n"
             "| Phase | Intended focus | Planned indexes | Availability |\n"

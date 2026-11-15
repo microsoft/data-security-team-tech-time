@@ -98,7 +98,10 @@ for each real prerequisite and behavior; recheck them when testing the lab.
 **Provenance:** Original synthetic authoring example; no reused lab source or
 assets. For adaptations, replace this statement with the exact public source,
 rights/disclosure approval, retained notices and modifications. Do not publish
-private source URLs. Publication and proposed MIT licensing remain pending.
+private source URLs. Publication and documentation licensing approval remain
+pending. Follow the [scoped CC-BY-4.0 proposal](../../LICENSING-PROPOSAL.md);
+copied code examples retain their applicable source terms and are not covered
+by the proposed documentation grant.
 
 ---
 > **Ready?** Start with [Step 1 — Plan the exercise](Step1-Plan.md) →

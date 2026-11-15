@@ -58,7 +58,7 @@ a human's **Approve** review.
 An authorized administrator should complete and verify these items later:
 
 - [ ] Complete the original repository onboarding process.
-- [ ] Confirm publication approval separately from licence selection; proposed MIT terms remain pending.
+- [ ] Confirm publication approval separately from the proposed CC-BY-4.0 documentation licence and separate software terms; follow the [licensing proposal](LICENSING-PROPOSAL.md), with approvals still pending.
 - [x] Create or identify the real contributor team and verify its direct Write access.
 - [ ] Verify member eligibility, least privilege, and consenting steward records.
 - [ ] Require PRs on `main` with at least one different authorized peer approval.
@@ -118,6 +118,11 @@ record exact source, applicable rights, disclosure authorization, retained
 notices, and modifications in the lab. Keep the record portable and synthetic.
 Do not copy internal legal files or remove notices. Licence choice does not
 authorize disclosure of restricted material.
+
+The [licensing proposal](LICENSING-PROPOSAL.md) is documentation-specific, not
+a repository-wide licence grant. Existing maintenance tools and any future
+embedded code need separate software terms; copied material retains its
+applicable source terms. Record verified approvals before adopting licences.
 
 Use respectful, inclusive collaboration. Microsoft's public
 [Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)

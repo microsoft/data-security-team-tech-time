@@ -164,7 +164,12 @@ Record lifecycle, last-tested date, consenting stewards, tested prerequisites,
 portable synthetic evidence, limitations, cleanup results and provenance in each
 lab. Blank/unassigned is better than invented consent. Rights records must name
 the exact source, retained notices, changes and authorization before reuse.
-Publication and proposed MIT licensing remain pending.
+The proposed documentation licence is CC-BY-4.0; licensing and publication
+approval remain pending. Follow the [scoped licensing proposal](LICENSING-PROPOSAL.md).
+Executable snippets remain code even inside Markdown. Keep code outside the
+proposed documentation grant and preserve applicable source licences and notices
+for copied examples. Separate software terms for repository-owned code are
+still to be agreed; this proposal does not grant an MIT or CC licence.
 
 Do not invent Microsoft Learn URLs. Verify canonical public sources and feature
 claims during authoring. The example leaves explicit reference-completion
