@@ -164,7 +164,9 @@ Record lifecycle, last-tested date, consenting stewards, tested prerequisites,
 portable synthetic evidence, limitations, cleanup results and provenance in each
 lab. Blank/unassigned is better than invented consent. Rights records must name
 the exact source, retained notices, changes and authorization before reuse.
-Publication and proposed MIT licensing remain pending.
+See the [repository licensing notice](README.md#licensing) for the terms
+applying to code and content. Licensing does not replace rights and disclosure
+review or the pre-publication checks.
 
 Do not invent Microsoft Learn URLs. Verify canonical public sources and feature
 claims during authoring. The example leaves explicit reference-completion

@@ -58,6 +58,9 @@ separate from the thirteen product and scenario modules.
 |-- START-HERE.md
 |-- CONTRIBUTING.md
 |-- GOVERNANCE.md
+|-- LICENSE
+|-- LICENSE-CODE
+|-- SECURITY.md
 |-- .gitignore
 |-- Purview DLP/
 |   `-- README.md
@@ -121,11 +124,16 @@ the module table/order, and [START-HERE](START-HERE.md) phases and dependency ma
 ---
 ## Release status
 
-Publication approval and the proposed MIT licence are **pending**. This
-independent Microsoft repository is not a fork, and no source labs or assets
-have been imported. There is intentionally no licence grant in this scaffold.
-Licensing is not disclosure authorization. Do not adapt or copy source material
-until its rights and disclosure approvals are recorded.
+Legal review feedback reported no further legal questions. Before making the
+repository public, verify the **Legal client guidance** checklist at the bottom
+of the Legal review tab. That checklist has not been verified here. Additional
+review or approvals may apply to privacy, machine learning, AI, or model content;
+determine applicability separately.
+
+This independent Microsoft repository is not a fork, and no source labs or
+assets have been imported. Licensing is not disclosure authorization. Do not
+adapt or copy source material until its rights and disclosure approvals are
+recorded.
 
 The dedicated contributor team's Write access has been verified.
 [CODEOWNERS](.github/CODEOWNERS) will request that team for review once the file
@@ -134,3 +142,20 @@ approve changes or enforce merge protections. See
 [review automation](GOVERNANCE.md#what-is-automated) and the
 [admin checklist](GOVERNANCE.md#admin-activation-checklist) for the distinction
 between configured files and verified live controls.
+
+---
+## Licensing
+
+Copyright (c) Microsoft Corporation.
+
+Documentation and other non-code content, including diagrams and synthetic
+sample data, are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+Code, including scripts, workflow configuration and code snippets embedded in
+documentation, is licensed under the [MIT License](LICENSE-CODE).
+The [CC BY 4.0 summary](https://creativecommons.org/licenses/by/4.0/) explains
+how to share content: give credit, link to the licence and indicate changes.
+
+Material identified with a separate license or notice remains subject to its
+own terms. Confirm rights and disclosure authorization before adding third-party
+or restricted material.
