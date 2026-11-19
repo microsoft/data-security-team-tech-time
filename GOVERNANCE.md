@@ -58,7 +58,8 @@ a human's **Approve** review.
 An authorized administrator should complete and verify these items later:
 
 - [ ] Complete the original repository onboarding process.
-- [ ] Confirm publication approval separately from licence selection; proposed MIT terms remain pending.
+- [ ] Before making the repository public, verify all compliance steps in the Legal client guidance at the bottom of the Legal review tab.
+- [ ] Determine whether additional review or approvals apply to privacy, machine learning, AI, or model content; complete any applicable requirements before publication.
 - [x] Create or identify the real contributor team and verify its direct Write access.
 - [ ] Verify member eligibility, least privilege, and consenting steward records.
 - [ ] Require PRs on `main` with at least one different authorized peer approval.
@@ -93,7 +94,8 @@ tenant identifiers, screenshots or credentials.
 | Force push / deletion | Blocked | Unverified | Not recorded | None |
 | Bypass | No routine bypass | Unverified | Not recorded | None |
 | CODEOWNERS | Request the contributor team for repository-wide review | Team entry proposed; automatic requests unverified | Not recorded | File must reach the base branch before review requests can be verified |
-| Publication / licence | Separate explicit approvals | Pending | Not recorded | None |
+| Legal review | Address legal review feedback | No further legal questions reported | Not recorded | Legal review feedback received; checklist verification is separate |
+| Publication readiness | Verify Legal client guidance and any applicable additional reviews | Unverified | Not recorded | Checklist and applicability of additional reviews have not been verified here |
 
 ---
 ## Lifecycle and freshness
@@ -117,7 +119,8 @@ No source adaptation is authorized merely by adding this scaffold. Before reuse,
 record exact source, applicable rights, disclosure authorization, retained
 notices, and modifications in the lab. Keep the record portable and synthetic.
 Do not copy internal legal files or remove notices. Licence choice does not
-authorize disclosure of restricted material.
+authorize disclosure of restricted material. See the [licensing notice](README.md#licensing)
+for the code and content terms.
 
 Use respectful, inclusive collaboration. Microsoft's public
 [Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/)
