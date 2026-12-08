@@ -18,6 +18,9 @@ request does **not** merge it or publish the repository.
 3. **Check the changes.** Run the [local content checks](#local-content-checks)
    and complete the [review checklist](#before-requesting-review). A real lab
    also needs authorized hands-on testing before it can be called validated.
+   That run can come from the author or from a
+   [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md); see
+   [who can validate a lab](GOVERNANCE.md#who-can-validate-a-lab).
 4. **Open the pull request.** On GitHub, choose **Compare & pull request**, with
    base `main` and compare set to your working branch. Fill in the description
    template. Use a draft while work is incomplete, then mark it **Ready for review**.

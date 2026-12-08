@@ -3,7 +3,9 @@
 > **Goal of this lab:** Use an existing sensitive information type and an existing published sensitivity label to run a service-side auto-labeling policy for one SharePoint site in simulation, then turn it on and prove which files were actually labeled while an unlabeled control stays unlabeled.
 
 **Draft lab:** These are instructions for an authorized test environment, not
-evidence that the exercise has been run successfully.
+evidence that the exercise has been run successfully. If you run it end to
+end, share a [lab test report](../../.github/ISSUE_TEMPLATE/lab-test-report.md)
+to help validate it.
 
 | Lab detail | This lab |
 | --- | --- |

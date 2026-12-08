@@ -25,6 +25,10 @@ The [authoring example](templates/Lab%20Authoring/README.md) is not curriculum.
 - `draft` means the instructions have not yet been established as working in a
   recorded live run. If a step does not match what you see, open a
   [broken-lab report](.github/ISSUE_TEMPLATE/broken-lab.md) with sanitized details.
+- Ran a lab end to end? Share a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
+  First live runs can come from Microsoft employees, Microsoft MVPs or
+  customers; each report records who ran it, and a maintainer uses it to
+  move the lab from `draft` to `validated`.
 
 ---
 ## Catalogue
@@ -172,7 +176,8 @@ separate from the thirteen product and scenario modules.
     |-- pull_request_template.md
     |-- ISSUE_TEMPLATE/
     |   |-- lab-proposal.md
-    |   `-- broken-lab.md
+    |   |-- broken-lab.md
+    |   `-- lab-test-report.md
     `-- workflows/
         `-- content-checks.yml
 ```
@@ -220,6 +225,11 @@ complete the original repository onboarding process (no setup URL was supplied,
 so locate the approved process rather than guessing one), verify the
 branch-protection items in the [admin checklist](GOVERNANCE.md#admin-activation-checklist),
 and obtain one qualified peer approval for the content.
+
+Live testing is not a release prerequisite. Labs are published as `draft` and
+validated afterwards through [lab test reports](.github/ISSUE_TEMPLATE/lab-test-report.md)
+from Microsoft employees, Microsoft MVPs or customers; see
+[who can validate a lab](GOVERNANCE.md#who-can-validate-a-lab).
 
 The dedicated contributor team's Write access has been verified.
 [CODEOWNERS](.github/CODEOWNERS) will request that team for review once the file

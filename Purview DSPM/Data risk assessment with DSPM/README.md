@@ -3,7 +3,9 @@
 > **Goal of this lab:** Tour Microsoft Purview Data Security Posture Management (DSPM) read-only, run a custom data risk assessment against one test SharePoint site you seeded yourself, and prove that removing your own overshared link changes a fresh assessment's result.
 
 **Draft lab:** These are instructions for an authorized test environment, not
-evidence that the exercise has been run successfully.
+evidence that the exercise has been run successfully. If you run it end to
+end, share a [lab test report](../../.github/ISSUE_TEMPLATE/lab-test-report.md)
+to help validate it.
 
 | Lab detail | This lab |
 | --- | --- |

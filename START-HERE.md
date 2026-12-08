@@ -11,7 +11,8 @@ entitlement is implied by catalogue order.
 Read [Lab Foundations](Lab%20Foundations/README.md) before selecting an
 exercise. Use only an authorized, isolated nonproduction environment. A lab
 marked draft is not known to work; even validated labs must be checked against
-your current licensing, roles, environment, costs, and test date.
+your current licensing, roles, environment, costs, and test date. If you run a
+lab end to end, share a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md) to help validate it.
 
 New to Purview? A good first path is DSPM to see where sensitive data is
 exposed, then a sensitivity label, then Cloud DLP. Every lab can also be taken

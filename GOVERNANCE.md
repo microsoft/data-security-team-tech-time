@@ -113,6 +113,25 @@ never confer validated status. Revisit validation after product or prerequisite
 changes; do not promise a freshness service level before the team agrees one.
 
 ---
+## Who can validate a lab
+
+The first live run of a lab does not have to come from the authoring team.
+Microsoft employees, Microsoft MVPs and customers can each run a draft lab in
+an authorized nonproduction environment and submit a
+[lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
+
+A maintainer reviews each report. When it records expected and observed results
+for every step and successful cleanup, the maintainer may change the lab to
+`validated` in a pull request and record who ran it in **Last tested**, for
+example `2027-01-15, Microsoft MVP run`, with a portable summary in
+**Evidence**. Never record tenant identifiers, and name a tester or their
+organization only with their consent. A report that shows a failure leads to a
+fix or to `needs-review`.
+
+Test reports validate lab behavior; they do not replace the peer approval that
+every pull request needs.
+
+---
 ## Rights, conduct and reporting
 
 No source adaptation is authorized merely by adding this scaffold. Before reuse,

@@ -3,7 +3,9 @@
 > **Goal of this lab:** Seed synthetic mail, chat and files that carry one unique marker, find them with a scoped eDiscovery case search, review and tag them in a review set, and prove that a small export contains exactly the expected items before cleaning everything up.
 
 **Draft lab:** These are instructions for an authorized test environment, not
-evidence that the exercise has been run successfully.
+evidence that the exercise has been run successfully. If you run it end to
+end, share a [lab test report](../../.github/ISSUE_TEMPLATE/lab-test-report.md)
+to help validate it.
 
 | Lab detail | This lab |
 | --- | --- |
