@@ -3,7 +3,9 @@
 Read README.md, START-HERE.md, CONTRIBUTING.md and GOVERNANCE.md before editing.
 Preserve the thirteen module names, including Purview DSPM, and the additional
 Lab Foundations area.
-All initial modules are planned; templates are authoring examples, not real labs.
+Draft labs exist in several modules (see the root catalogue); modules without
+labs remain Planned / None. Every lab stays `draft` until authorized live
+execution and cleanup are recorded. Templates are authoring examples, not labs.
 Do not invent product acronym expansions, tested results, stewards or consent.
 
 Follow the landing/step contracts in CONTRIBUTING.md and the example under
