@@ -23,12 +23,11 @@ or explicitly say "Not tested". Content checks do not validate product behavior.
 - [ ] `python tools/validate_content.py` passes.
 
 ---
-## Peer review
+## Optional feedback
 
-One qualified authorized teammate other than the author must approve. Changes
-after approval require re-review. Any authorized contributor may merge only after
-required controls pass; this template does not enable those controls.
+Is there a step, safety assumption or cleanup instruction where another pair
+of eyes would help? If so, point it out here. Otherwise leave this section blank.
 
-New to pull requests? Read the contribution walkthrough linked from the
-repository home page.
-Automatic reviewer requests and passing checks are not approval.
+Peer approval is optional. A contributor with merge permission, including the
+author, may merge after **Content checks** passes and review conversations are
+resolved. A merge does not validate a lab.

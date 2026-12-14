@@ -10,7 +10,7 @@ for the learner. It explains the difficulty, what has been tested, and what is
 still unknown. Here, `draft` means not yet validated; stewards are people who
 agree to keep the lab current.
 
-**For authors:** Replace these example values before requesting review and
+**For authors:** Replace these example values before opening a pull request and
 update them after testing or changes. Keep `Not tested`, `Not collected` and
 `Unassigned` until you have evidence or consent; do not fill gaps with guesses.
 

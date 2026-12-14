@@ -1,6 +1,6 @@
 # Lab Foundations
 
-**Status: Planned shared area. Guidance only; no real labs are available.**
+**Status: Shared preparation guidance. This area has no labs of its own.**
 
 This additional area supports all thirteen modules. It is not a product module
 or a deployable environment. Product-specific prerequisites belong in each lab.
@@ -45,9 +45,20 @@ Never link or commit private source working folders.
 ---
 ## Suggested order
 
-No shared exercise sequence is established. Future foundational labs should
-document reciprocal links to consuming labs without implying that every product
-requires the same preparation.
+After completing the preparation checklist, choose a starting lab from the
+[recommended build order](../START-HERE.md). These draft labs need no earlier
+lab, although each still lists its own licensing, role and fixture prerequisites:
+
+- [Publish and apply a sensitivity label](../Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md): a first hands-on result in Word. Allow up to 24 hours for policy delivery.
+- [Data risk assessment with DSPM](../Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md): choose this first if you want to assess exposure; its two service waits total at least four days.
+- [Cloud DLP policy tips across Microsoft 365](../Purview%20DLP/Cloud%20DLP%20policy%20tips%20across%20Microsoft%20365/README.md) and
+  [Endpoint DLP from audit to block](../Purview%20DLP/Endpoint%20DLP%20from%20audit%20to%20block/README.md): simulate before you enforce.
+- [Audit search for an investigation](../Purview%20Audit/Audit%20search%20for%20an%20investigation/README.md): find and interpret your own test activity.
+- [Retention policy with a safe test scope](../Purview%20DLM/Retention%20policy%20with%20a%20safe%20test%20scope/README.md): practise lifecycle controls on disposable content.
+
+This page does not provision tenants, devices, labels, SITs or test users.
+Future foundational labs should document reciprocal links to consuming labs
+without implying that every product requires the same preparation.
 
 ---
 ## Contribute

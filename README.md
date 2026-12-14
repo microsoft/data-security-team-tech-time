@@ -1,46 +1,60 @@
 # Data security team tech time
 
-Practical, shared learning about data security and compliance. This repository
-is a curriculum scaffold: **all thirteen modules are planned; no real labs,
-deployable exercises, or product-validation results are available yet.**
+Hands-on, self-paced labs for Microsoft Purview data security and compliance.
+Each lab explains why a control matters, then walks you through configuring,
+testing and cleaning it up in an authorized test tenant, using synthetic data
+only.
 
-Start with [START-HERE](START-HERE.md). Authors should read
-[CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md).
-The [authoring example](templates/Lab%20Authoring/README.md) is not curriculum.
+**Ten draft labs are available across seven modules.** They have been checked
+against public Microsoft Learn documentation; none has been tested in a live
+tenant yet. Six more modules are planned.
 
-## Repository onboarding notice
+New to Purview? Start with [Publish and apply a sensitivity label](Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md).
+You'll check the result yourself by reopening two documents in Word. Allow
+about 50 minutes of hands-on time **plus up to 24 hours** for policy delivery.
+See [Start here](START-HERE.md) to choose a different lab.
 
-The original onboarding notice is retained below. Starter navigation does not
-replace repository setup or establish that access controls are configured:
+## Before you start
 
-> # Repository setup required :wave:
->
-> Please visit the website URL :point_right: for this repository to complete the setup of this repository and configure access controls.
-
-No setup URL was supplied in the original notice. An authorized administrator
-must locate the repository's approved setup process; do not guess a URL.
+- You don't need to work at Microsoft. You can read the guides without a
+  Purview licence. To run a lab, sign in to the Purview portal with an account
+  in an **isolated nonproduction tenant you are authorized to change**, with
+  the licences and roles listed in that lab. No Microsoft-internal access is
+  needed. Never run these exercises against production data.
+- Use synthetic documents, messages and identities only. Each lab says what to
+  prepare and how to recognize a correct test result.
+- Check each lab's licensing, least-privilege roles, costs, processing waits
+  and cleanup before you begin. Some services take hours to show results.
+- `draft` means the instructions have not yet been established as working in a
+  recorded live run. If a step does not match what you see, open a
+  [broken-lab report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=broken-lab.md).
+  Include the step, what you expected and what you saw. Don't post tenant
+  details or screenshots with real identities.
+- Ran a lab end to end? [Open a lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md)
+  using your GitHub account, or select **Issues → New issue → Lab test report**.
+  If the template isn't listed, open a blank issue and include the lab, date,
+  steps that passed or failed, and what was left after cleanup. Anyone may
+  report a run, including Microsoft employees, MVPs and customers.
 
 ---
 ## Catalogue
 
-Order is for navigation, not a claim about product dependencies. Abbreviated
-module names are preserved as agreed; exact terminology and supported product
-scope must be confirmed against current public documentation during authoring.
+Choose a workload below. **Planned** means there isn't a lab for that module yet.
 
 <!-- catalogue:start -->
-| Module | Status | Real labs |
+| Module | Status | Labs |
 | --- | --- | --- |
-| [Purview DLP](Purview%20DLP/README.md) | Planned | None |
-| [Purview IRM](Purview%20IRM/README.md) | Planned | None |
-| [Purview MIP](Purview%20MIP/README.md) | Planned | None |
-| [Purview DSPM](Purview%20DSPM/README.md) | Planned | None |
+| [Purview DLP](Purview%20DLP/README.md) | Draft labs available | 2 drafts; not product-validated |
+| [Purview IRM](Purview%20IRM/README.md) | Draft labs available | 2 drafts; not product-validated |
+| [Purview MIP](Purview%20MIP/README.md) | Draft labs available | 2 drafts; not product-validated |
+| [Purview DSPM](Purview%20DSPM/README.md) | Draft lab available | 1 draft; not product-validated |
 | [Agent 365 and Secure AI](Agent%20365%20and%20Secure%20AI/README.md) | Planned | None |
 | [Purview DSI](Purview%20DSI/README.md) | Planned | None |
-| [Purview DLM](Purview%20DLM/README.md) | Planned | None |
+| [Purview DLM](Purview%20DLM/README.md) | Draft lab available | 1 draft; not product-validated |
 | [Purview Records Management](Purview%20Records%20Management/README.md) | Planned | None |
-| [Purview eDiscovery](Purview%20eDiscovery/README.md) | Planned | None |
+| [Purview eDiscovery](Purview%20eDiscovery/README.md) | Draft lab available | 1 draft; not product-validated |
 | [Purview Communication Compliance](Purview%20Communication%20Compliance/README.md) | Planned | None |
-| [Purview Audit](Purview%20Audit/README.md) | Planned | None |
+| [Purview Audit](Purview%20Audit/README.md) | Draft lab available | 1 draft; not product-validated |
 | [Compliance Management](Compliance%20Management/README.md) | Planned | None |
 | [End to End Use Cases](End%20to%20End%20Use%20Cases/README.md) | Planned | None |
 <!-- catalogue:end -->
@@ -63,27 +77,88 @@ separate from the thirteen product and scenario modules.
 |-- SECURITY.md
 |-- .gitignore
 |-- Purview DLP/
-|   `-- README.md
+|   |-- README.md
+|   |-- Cloud DLP policy tips across Microsoft 365/
+|   |   |-- README.md
+|   |   |-- Step1-Prepare-Scope-and-Baseline.md
+|   |   |-- Step2-Create-and-Simulate-Policy.md
+|   |   |-- Step3-Enforce-and-Collect-Evidence.md
+|   |   `-- Step4-Rollback-and-Cleanup.md
+|   `-- Endpoint DLP from audit to block/
+|       |-- README.md
+|       |-- Step1-Prepare-and-Onboard.md
+|       |-- Step2-Create-Scoped-Policy.md
+|       |-- Step3-Test-and-Collect-Evidence.md
+|       `-- Step4-Cleanup.md
 |-- Purview IRM/
-|   `-- README.md
+|   |-- README.md
+|   |-- Data leaks policy for a scoped test user/
+|   |   |-- README.md
+|   |   |-- Step1-Prepare-Roles-and-Settings.md
+|   |   |-- Step2-Create-Data-Leaks-Policy.md
+|   |   |-- Step3-Verify-and-Test-Signal.md
+|   |   `-- Step4-Keep-or-Remove.md
+|   `-- Alert triage and case investigation/
+|       |-- README.md
+|       |-- Step1-Prepare-Review-Access.md
+|       |-- Step2-Triage-The-Alert.md
+|       |-- Step3-Investigate-The-Case.md
+|       `-- Step4-Resolve-And-Clean-Up.md
 |-- Purview MIP/
-|   `-- README.md
+|   |-- README.md
+|   |-- Publish and apply a sensitivity label/
+|   |   |-- README.md
+|   |   |-- Step1-Create-Lab-Label.md
+|   |   |-- Step2-Publish-Scoped-Policy.md
+|   |   |-- Step3-Apply-and-Verify.md
+|   |   `-- Step4-Keep-or-Cleanup.md
+|   `-- SharePoint auto-labeling from simulation to enforcement/
+|       |-- README.md
+|       |-- Step1-Prepare-Test-Site.md
+|       |-- Step2-Create-Simulation-Policy.md
+|       |-- Step3-Verify-Labels.md
+|       `-- Step4-Cleanup.md
 |-- Purview DSPM/
-|   `-- README.md
+|   |-- README.md
+|   `-- Data risk assessment with DSPM/
+|       |-- README.md
+|       |-- Step1-Prepare-Test-Site.md
+|       |-- Step2-Tour-Posture-Pages.md
+|       |-- Step3-Run-Custom-Assessment.md
+|       `-- Step4-Remediate-and-Cleanup.md
 |-- Agent 365 and Secure AI/
 |   `-- README.md
 |-- Purview DSI/
 |   `-- README.md
 |-- Purview DLM/
-|   `-- README.md
+|   |-- README.md
+|   `-- Retention policy with a safe test scope/
+|       |-- README.md
+|       |-- Step1-Plan-Safe-Scope.md
+|       |-- Step2-Create-Retain-Only-Policy.md
+|       |-- Step3-Edit-Delete-and-Verify.md
+|       `-- Step4-Release-and-Clean-Up.md
 |-- Purview Records Management/
 |   `-- README.md
 |-- Purview eDiscovery/
-|   `-- README.md
+|   |-- README.md
+|   `-- eDiscovery case from search to export/
+|       |-- README.md
+|       |-- Step1-Prepare-and-Seed.md
+|       |-- Step2-Create-Case-and-Search.md
+|       |-- Step3-Review-and-Tag.md
+|       |-- Step4-Export-and-Verify.md
+|       `-- Step5-Close-and-Clean-Up.md
 |-- Purview Communication Compliance/
 |   `-- README.md
 |-- Purview Audit/
-|   `-- README.md
+|   |-- README.md
+|   `-- Audit search for an investigation/
+|       |-- README.md
+|       |-- Step1-Prepare-and-Verify.md
+|       |-- Step2-Generate-Known-Activity.md
+|       |-- Step3-Search-and-Compare.md
+|       `-- Step4-Retention-and-Cleanup.md
 |-- Compliance Management/
 |   `-- README.md
 |-- End to End Use Cases/
@@ -105,7 +180,8 @@ separate from the thirteen product and scenario modules.
     |-- pull_request_template.md
     |-- ISSUE_TEMPLATE/
     |   |-- lab-proposal.md
-    |   `-- broken-lab.md
+    |   |-- broken-lab.md
+    |   `-- lab-test-report.md
     `-- workflows/
         `-- content-checks.yml
 ```
@@ -115,7 +191,18 @@ separate from the thirteen product and scenario modules.
 ## Lab table of contents
 
 <!-- labs:start -->
-No real labs yet. Add each real lab's landing-page link here when it exists.
+| Lab | Module | Level | Active time | Lifecycle |
+| --- | --- | --- | --- | --- |
+| [Data risk assessment with DSPM](Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md) | Purview DSPM | Beginner | ~50 minutes, plus two waits of at least 48 hours | draft; not tested in a live tenant |
+| [Publish and apply a sensitivity label](Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md) | Purview MIP | Beginner | ~50 minutes | draft; not tested in a live tenant |
+| [SharePoint auto-labeling from simulation to enforcement](Purview%20MIP/SharePoint%20auto-labeling%20from%20simulation%20to%20enforcement/README.md) | Purview MIP | Intermediate | ~55 minutes | draft; not tested in a live tenant |
+| [Cloud DLP policy tips across Microsoft 365](Purview%20DLP/Cloud%20DLP%20policy%20tips%20across%20Microsoft%20365/README.md) | Purview DLP | Intermediate | ~58 minutes | draft; not tested in a live tenant |
+| [Endpoint DLP from audit to block](Purview%20DLP/Endpoint%20DLP%20from%20audit%20to%20block/README.md) | Purview DLP | Intermediate | ~55 minutes | draft; not tested in a live tenant |
+| [Data leaks policy for a scoped test user](Purview%20IRM/Data%20leaks%20policy%20for%20a%20scoped%20test%20user/README.md) | Purview IRM | Intermediate | ~55 minutes | draft; not tested in a live tenant |
+| [Alert triage and case investigation](Purview%20IRM/Alert%20triage%20and%20case%20investigation/README.md) | Purview IRM | Intermediate | ~50 minutes | draft; not tested in a live tenant |
+| [Retention policy with a safe test scope](Purview%20DLM/Retention%20policy%20with%20a%20safe%20test%20scope/README.md) | Purview DLM | Intermediate | ~50 minutes, plus up to 7 days for policy distribution | draft; not tested in a live tenant |
+| [Audit search for an investigation](Purview%20Audit/Audit%20search%20for%20an%20investigation/README.md) | Purview Audit | Beginner | ~50 minutes | draft; not tested in a live tenant |
+| [eDiscovery case from search to export](Purview%20eDiscovery/eDiscovery%20case%20from%20search%20to%20export/README.md) | Purview eDiscovery | Intermediate | ~56 minutes | draft; not tested in a live tenant |
 <!-- labs:end -->
 
 Lab additions must update the catalogue, this ToC, the tree's lab child node,
@@ -124,24 +211,20 @@ the module table/order, and [START-HERE](START-HERE.md) phases and dependency ma
 ---
 ## Release status
 
-Legal review feedback reported no further legal questions. Before making the
-repository public, verify the **Legal client guidance** checklist at the bottom
-of the Legal review tab. That checklist has not been verified here. Additional
-review or approvals may apply to privacy, machine learning, AI, or model content;
-determine applicability separately.
+The initial Data Security release passed legal review and received business
+approval. We welcome [good-faith contributions](GOVERNANCE.md#contribution-and-review)
+so defenders can share and improve guidance without waiting for a formal
+review. Changes to `main` still go through a PR: **Content checks** must pass
+and review conversations must be resolved. Peer approval is optional.
+See the [live control record](GOVERNANCE.md#live-control-record)
+for the settings and the [admin checklist](GOVERNANCE.md#admin-activation-checklist)
+for remaining publication checks.
 
-This independent Microsoft repository is not a fork, and no source labs or
-assets have been imported. Licensing is not disclosure authorization. Do not
-adapt or copy source material until its rights and disclosure approvals are
-recorded.
-
-The dedicated contributor team's Write access has been verified.
-[CODEOWNERS](.github/CODEOWNERS) will request that team for review once the file
-is on the pull request's base branch, normally `main`. It does not grant access,
-approve changes or enforce merge protections. See
-[review automation](GOVERNANCE.md#what-is-automated) and the
-[admin checklist](GOVERNANCE.md#admin-activation-checklist) for the distinction
-between configured files and verified live controls.
+Release approval and PR review do not mean a lab has been tested. Labs can
+ship as `draft`. Microsoft employees, Microsoft MVPs and customers can run
+one in an authorized test tenant and [report the result](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md).
+A maintainer reviews the result and cleanup before marking the lab
+[`validated`](GOVERNANCE.md#who-can-validate-a-lab).
 
 ---
 ## Licensing
@@ -157,5 +240,6 @@ The [CC BY 4.0 summary](https://creativecommons.org/licenses/by/4.0/) explains
 how to share content: give credit, link to the licence and indicate changes.
 
 Material identified with a separate license or notice remains subject to its
-own terms. Confirm rights and disclosure authorization before adding third-party
-or restricted material.
+own terms. Each adapted lab records its sources and permission to adapt them;
+the raw demo guides are not included. Confirm rights and disclosure authorization
+before adding third-party or restricted material.
