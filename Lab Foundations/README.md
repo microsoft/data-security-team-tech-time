@@ -49,8 +49,8 @@ After completing the preparation checklist, choose a starting lab from the
 [recommended build order](../START-HERE.md). These draft labs need no earlier
 lab, although each still lists its own licensing, role and fixture prerequisites:
 
-- [Data risk assessment with DSPM](../Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md): see where sensitive data is exposed before choosing controls.
-- [Publish and apply a sensitivity label](../Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md): create the test label that later protection labs can consume.
+- [Publish and apply a sensitivity label](../Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md): a first hands-on result in Word. Allow up to 24 hours for policy delivery.
+- [Data risk assessment with DSPM](../Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md): choose this first if you want to assess exposure; its two service waits total at least four days.
 - [Cloud DLP policy tips across Microsoft 365](../Purview%20DLP/Cloud%20DLP%20policy%20tips%20across%20Microsoft%20365/README.md) and
   [Endpoint DLP from audit to block](../Purview%20DLP/Endpoint%20DLP%20from%20audit%20to%20block/README.md): simulate before you enforce.
 - [Audit search for an investigation](../Purview%20Audit/Audit%20search%20for%20an%20investigation/README.md): find and interpret your own test activity.

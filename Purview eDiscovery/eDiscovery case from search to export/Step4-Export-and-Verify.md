@@ -23,18 +23,25 @@ the managed, encrypted workstation named in the prerequisites. The folder must
 not sit inside OneDrive, a synchronized **Documents** or **Desktop** folder, a
 network share or a repository.
 
-In PowerShell, create the folder and limit access to your own account:
+Use Windows PowerShell to create a **new folder for this run**. If your user
+profile is redirected or synchronized, set `$parent` to an approved local
+folder on the encrypted drive instead. Never use an existing export folder.
 
 ```powershell
-$exportRoot = Join-Path $env:USERPROFILE 'TTT-eDiscovery-export'
-New-Item -ItemType Directory -Path $exportRoot -Force | Out-Null
-icacls $exportRoot /inheritance:r /grant:r "$(whoami):(OI)(CI)F"
+$parent = $env:USERPROFILE
+$runName = 'TTT-eDiscovery-' + [guid]::NewGuid().ToString('N')
+$exportRoot = (New-Item -Path $parent -Name $runName -ItemType Directory -ErrorAction Stop).FullName
+$accountSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+icacls $exportRoot /inheritance:r /grant:r "*${accountSid}:(OI)(CI)F"
+if ($LASTEXITCODE -ne 0) { throw 'Could not restrict this folder. Do not download the export.' }
 icacls $exportRoot
+$exportRoot
 ```
 
-Confirm that the final `icacls` output lists only your account. If your
-profile folder is redirected or synchronized, choose another local path and
-use it consistently in the rest of this lab.
+Record the **full path** in your private cleanup inventory. Confirm that the
+folder is empty and that `icacls` lists only your account. If creation or
+either check fails, stop before downloading anything. Don't add `-Force` or
+change permissions on an existing directory.
 
 > 💡 **Why** An export is a copy of mailbox and file content that now lives
 > outside the service's access controls. Practicing restricted storage with
@@ -68,14 +75,15 @@ use it consistently in the rest of this lab.
 
 1. In **Process manager**, open the completed export process.
 2. Download the export packages and save them **directly** into the protected
-   folder. If your browser saved them to **Downloads** first, move them and
-   confirm that nothing remains in **Downloads**.
+   folder. Record the package names. If your browser saved them to
+   **Downloads** first, move only those packages and confirm those copies are gone.
 3. Expand each archive inside the protected folder:
 
 ```powershell
-Get-ChildItem -LiteralPath $exportRoot -Filter '*.zip' | ForEach-Object {
+Get-ChildItem -LiteralPath $exportRoot -File -Filter '*.zip' | ForEach-Object {
     $target = Join-Path $exportRoot $_.BaseName
-    Expand-Archive -LiteralPath $_.FullName -DestinationPath $target -Force
+    if (Test-Path -LiteralPath $target) { throw "Extraction folder already exists: $target" }
+    Expand-Archive -LiteralPath $_.FullName -DestinationPath $target -ErrorAction Stop
 }
 Get-ChildItem -LiteralPath $exportRoot -Recurse -File |
     Select-Object Name, Length, Directory
@@ -140,7 +148,7 @@ Copy this table into your approved private evidence record. Replace
 | C5 location control (optional) | Absent | Not run |
 | Item report rows | Equal to the review set count from Step 3 | Not run |
 | Tags in the report | Every row shows `Seeded marker confirmed` | Not run |
-| Package location | Only inside the protected folder; nothing left in **Downloads** | Not run |
+| Package location | Only inside this run's protected folder; no copy of these packages left in **Downloads** | Not run |
 
 Also record the case, search, review set and export names, the UTC times of
 each process, the counts from Step 2 and Step 3, and how you explained any

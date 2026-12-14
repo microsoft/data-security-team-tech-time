@@ -4,7 +4,7 @@
 
 **Draft lab:** These are instructions for an authorized test environment, not
 evidence that the exercise has been run successfully. If you run it end to
-end, share a [lab test report](../../.github/ISSUE_TEMPLATE/lab-test-report.md)
+end, share a [lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md)
 to help validate it.
 
 | Lab detail | This lab |
@@ -89,7 +89,7 @@ on service load. Use the readiness gates in each step rather than a timer alone.
 | A separate operator account, `<your-handle>`, with a Microsoft 365 E3 or E5 licence | Exporting content requires an E3 or E5 licence on the person who exports it; SharePoint and OneDrive items also need a SharePoint E3 licence on that account. Never use a test user as the operator. |
 | A role administrator in **Organization Management** or with **Role Management** | Only they can add the operator to the **eDiscovery Manager** subgroup in Step 1 and remove it in Step 5. |
 | Premium eDiscovery features and the required eDiscovery apps enabled in the tenant | Ask the tenant administrator to confirm the app checks in the Get started article. You do not change tenant settings in this lab. |
-| A local folder on a managed, encrypted workstation, outside any synchronized folder | The export is downloaded there, inspected and deleted. Never place it in OneDrive, a shared drive or a repository. |
+| A managed, encrypted Windows workstation with space for a new, non-synchronized folder | Step 4 creates a separate folder for each run. Record its full path; Step 5 removes only that run's export. Never use OneDrive, a shared drive or a repository. |
 | A cost and cleanup plan | The lab uses only Microsoft 365 mail, Teams and OneDrive data, which the billing article lists as included in eDiscovery subscriptions. Do not enable pay-as-you-go billing, Security Copilot, Graph API exports or tag templates (preview). Existing subscriptions still cost money. |
 
 Licensing guidance differs slightly between articles. The permissions article

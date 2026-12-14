@@ -44,28 +44,28 @@ is empty.
 ---
 ## 5.2 Delete the local export
 
-Delete the local copy first, while you still know exactly where it is:
+1. In File Explorer, open the **exact path recorded in Step 4**. Show hidden
+   items. Match the packages and extracted folders to this run's inventory.
+   If you didn't create a folder, skip this part. If the path is uncertain
+   or you see anything unexpected, stop; don't guess from the folder prefix.
+2. Close any open exports. Delete only the verified packages and their
+   extracted contents, then delete the **now-empty** run folder. Leave its
+   parent and any previous runs untouched.
+3. If Windows moved those items to the Recycle Bin, use **Original location**
+   to identify this run's entries and delete only those. Check the browser's
+   download history for extra copies of the named packages. Don't empty the
+   Recycle Bin or clear Downloads.
 
-```powershell
-$exportRoot = Join-Path $env:USERPROFILE 'TTT-eDiscovery-export'
-Remove-Item -LiteralPath $exportRoot -Recurse -Force
-Test-Path -LiteralPath $exportRoot
-```
-
-`Test-Path` should return `False`. Use your alternative path if you chose one
-in Step 4. Also check **Downloads**, your browser's download list and any
-temporary extraction folder for leftover packages.
-
-`Remove-Item` bypasses the Recycle Bin, but it is not a secure erase. The
-workstation's disk encryption is what protects any remnants, which is why the
-prerequisites require an encrypted device.
+Confirm the recorded folder no longer exists. Deletion is not a secure erase;
+use the managed, encrypted device specified in the prerequisites.
 
 ---
 ## 5.3 Delete the export and the case
 
 Your private evidence record is now the only place the results should live.
 
-1. In the case, open the **Exports** tab. If `TTT export` offers a delete
+1. Match the case name against your record. In that case, open the **Exports**
+   tab. If this run's `TTT export` offers a delete
    option, select the ellipsis, then **Delete**, and confirm. Deleting an
    export removes its package, not the original data.
 2. Confirm again that the **Hold policies** tab is empty.
@@ -85,25 +85,28 @@ set copy from Microsoft-managed storage.
 ---
 ## 5.4 Remove seeded items and temporary access
 
-Delete the synthetic content you created in Step 1:
+Use the subjects, filenames, send times and test accounts in your Step 1
+inventory to identify individual items. Never empty **Deleted Items** or a
+OneDrive or SharePoint recycle bin.
 
 | Item | Cleanup |
 | --- | --- |
-| P1, P2, C1 and C4 | As each test user, delete the copies from **Inbox** and **Sent Items**, then empty **Deleted Items** |
+| P1, P2, C1 and C4 | As each test user, delete just these messages from **Inbox** and **Sent Items**. In **Deleted Items**, select and delete only the matching lab messages. |
 | P3 and C2 | As `<test-user-1>`, delete both chat messages in Teams |
-| P4 and C3 | As `<test-user-1>`, delete both documents in OneDrive, then empty the OneDrive recycle bin |
-| C5 (optional) | Delete the document from the test site and its recycle bin |
+| P4 and C3 | As `<test-user-1>`, delete the two lab documents in OneDrive. In its recycle bin, select and delete only those two entries. |
+| C5 (optional) | If you created the location control, delete only that document from the test site and its matching entry from the site's recycle bin. |
 
 Deleted items can still be recoverable for a period through Recoverable Items
 and recycle bins. If a retention policy, retention label or hold covers the
-test users, the service keeps copies even after you empty those folders. That
+test users, the service can keep copies even after you delete those items. That
 is expected behavior, not a cleanup failure; record it instead of trying to
 work around it.
 
-After the case is deleted, ask the role administrator to remove
-`<your-handle>` from the **eDiscovery Manager** subgroup (**Settings** >
-**Role groups** > **eDiscovery Manager** > **Edit**) and record the time.
-Remove the role last, because you need it to delete the case.
+After the case is deleted, check the Step 1 role inventory. If membership
+was granted for this run, ask the role administrator to remove `<your-handle>`
+from the **eDiscovery Manager** subgroup (**Settings** > **Role groups** >
+**eDiscovery Manager** > **Edit**) and record the time. Leave pre-existing
+access unchanged. Remove temporary access last so you can delete the case.
 
 ---
 ## 5.5 Record what persists and where to go next

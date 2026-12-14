@@ -28,13 +28,13 @@ Create a working folder directly under the test user's profile, not under
 Documents or Desktop, which OneDrive can redirect:
 
 ```powershell
-$lab = Join-Path $env:USERPROFILE 'TTT-Label-Lab'
-New-Item -ItemType Directory -Path $lab -Force | Out-Null
-(Resolve-Path $lab).Path
+$runName = 'TTT-Label-Lab-' + [guid]::NewGuid().ToString('N')
+$lab = (New-Item -Path $env:USERPROFILE -Name $runName -ItemType Directory -ErrorAction Stop).FullName
+$lab
 ```
 
-Confirm that the printed path doesn't contain `OneDrive`. If the folder already
-holds files that you didn't create, choose another folder name.
+Record the printed path. Confirm it is empty, local and not synchronized
+before saving either file.
 
 > ⚠️ **Watch out** Keep these lab files out of OneDrive, SharePoint, email and
 > shared folders. The follow-on Endpoint DLP lab expects local originals that
@@ -58,7 +58,7 @@ holds files that you didn't create, choose another folder name.
    and check the label order that you recorded in
    [Step 1](Step1-Create-Lab-Label.md#14-check-its-priority-without-reordering-other-labels).
 5. Save the document as a Word document (`.docx`) named
-   `ttt-label-positive.docx` in the `TTT-Label-Lab` folder.
+   `ttt-label-positive.docx` in the new folder whose path you recorded.
 6. Close Word, reopen the file, and confirm that the lab label and the header
    are still present.
 

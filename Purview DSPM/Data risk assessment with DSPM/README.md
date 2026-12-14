@@ -4,7 +4,7 @@
 
 **Draft lab:** These are instructions for an authorized test environment, not
 evidence that the exercise has been run successfully. If you run it end to
-end, share a [lab test report](../../.github/ISSUE_TEMPLATE/lab-test-report.md)
+end, share a [lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md)
 to help validate it.
 
 | Lab detail | This lab |

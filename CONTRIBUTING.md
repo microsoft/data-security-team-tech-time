@@ -10,8 +10,10 @@ A **pull request (PR)** asks teammates to review your proposed changes before
 they become part of `main`, the shared version of the repository. Opening a pull
 request does **not** merge it or publish the repository.
 
-1. **Create a branch from the latest `main`.** A branch keeps your edits separate
-   from the shared version. For an existing pull request, keep using its branch.
+1. **Create a branch from the latest `main`.** If you don't have write access,
+   select **Fork** on GitHub and create the branch in your fork. A branch keeps
+   your edits separate from the shared version. For an existing pull request,
+   keep using its branch.
 2. **Edit, commit and push.** A commit is a saved snapshot of your changes; pushing
    uploads it to GitHub. If editing on the GitHub website, save to your working
    branch rather than directly to `main`.
@@ -19,16 +21,17 @@ request does **not** merge it or publish the repository.
    and complete the [review checklist](#before-requesting-review). A real lab
    also needs authorized hands-on testing before it can be called validated.
    That run can come from the author or from a
-   [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md); see
+   [lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md); see
    [who can validate a lab](GOVERNANCE.md#who-can-validate-a-lab).
 4. **Open the pull request.** On GitHub, choose **Compare & pull request**, with
-   base `main` and compare set to your working branch. Fill in the description
+   base set to this repository's `main` and compare set to your working branch
+   (choose **compare across forks** if needed). Fill in the description
    template. Use a draft while work is incomplete, then mark it **Ready for review**.
-5. **Get a teammate's review.** Content checks run automatically. Once
-   [CODEOWNERS](.github/CODEOWNERS) is merged into `main`, GitHub automatically
-   requests the contributor team on new ready-for-review pull requests. Until
-   then, select a qualified teammate under **Reviewers** yourself. One authorized
-   teammate other than the author must approve; not everyone on the team.
+5. **Get a review.** Content checks run automatically. The base branch's
+   [CODEOWNERS](.github/CODEOWNERS) names the contributor team. If no reviewer
+   is requested when the PR is ready, leave a comment asking a maintainer to
+   request one. You don't need access to the team's directory. One qualified,
+   authorized reviewer other than the author must approve.
 6. **Address feedback on the same branch.** Push corrections to update the same
    pull request. Ask for re-review after changes; an earlier approval is not
    approval of new work.
@@ -171,9 +174,12 @@ See the [repository licensing notice](README.md#licensing) for the terms
 applying to code and content. Licensing does not replace rights and disclosure
 review or the pre-publication checks.
 
-Do not invent Microsoft Learn URLs. Verify canonical public sources and feature
-claims during authoring. The example leaves explicit reference-completion
-instructions rather than pretending to contain verified product references.
+Open references in a signed-out browser and confirm the page and section are
+available outside your organization. Use public product documentation for
+feature claims. If there is no public source, describe what the reader can do
+instead of linking to an intranet, private file or tenant-specific portal.
+Link to the public product sign-in page only when the exercise needs it, and
+state which test account, licence and role the reader needs.
 External URL reachability is a separate manual review, not mandatory CI.
 
 ---

@@ -34,7 +34,7 @@ someone else's objects.
 | --- | --- | --- |
 | Sensitivity label | TTT Lab - Confidential Test | Created here; kept, or unpublished and optionally deleted, in Step 4 |
 | Label policy | TTT Lab - Label policy - test user | Created in Step 2; kept or deleted in Step 4 |
-| Working folder | TTT-Label-Lab under the test user's profile | Created in Step 3; remove only the lab files you create |
+| Working folder | A new run folder under the test user's profile | Record its full path in Step 3; remove only the lab files you create |
 | Labeled and control files | `ttt-label-positive.docx` and `ttt-label-control.docx` | Created in Step 3; kept for a follow-on lab or deleted in Step 4 |
 | Existing labels, label groups, label policies, accounts, licences and device | Record privately | Preserve; do not modify |
 

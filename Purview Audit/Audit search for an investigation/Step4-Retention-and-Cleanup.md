@@ -51,7 +51,7 @@ Work through your cleanup inventory. Remove only what this lab created.
 | Item | Cleanup and verification |
 | --- | --- |
 | CSV export and parsed output | Delete the exported file and any copies. Confirm that none are in a synced folder, repository or shared location. |
-| Downloaded copy and local folder | Delete the downloaded `TTT-Audit-lab01-report.txt` and the local `TTT-Audit-lab01` folder created in Step 2. |
+| Downloaded copy and local folder | Delete the downloaded copy recorded in A3. In the exact folder recorded in Step 2, delete the two lab text files and then the empty folder. Leave earlier runs and unrelated files alone. |
 | Search jobs | As `<audit-reviewer>`, select each `TTT Audit lab01` job in **Audit > Search** and select **Delete**. This removes the job and its results, not the audit records. Confirm the jobs no longer appear. |
 | Share | As `<test-user-1>`, open **Manage access** for `TTT-Audit-lab01-report-v2.txt` and remove `<test-user-2>`'s access. Confirm `<test-user-2>` can no longer open the file. |
 | Synthetic files | Delete both `TTT-Audit-lab01` files from the test location. They move to the recycle bin. Delete them from the recycle bin as well only if your test process requires it. |
@@ -71,7 +71,7 @@ searchable until its retention period ends, and cleanup itself creates more:
 | Cleanup action | Typical new records |
 | --- | --- |
 | Removing the share | `SharingRevoked`, or `SecureLinkDeleted` if a link was removed |
-| Deleting the files | `FileRecycled`; `FileDeletedFirstStageRecycleBin` if you also empty the recycle bin |
+| Deleting the files | `FileRecycled`; `FileDeletedFirstStageRecycleBin` if you also delete the individual lab files from the first-stage recycle bin |
 | Deleting search jobs | `AuditSearchDeleted` |
 
 Record this residual data in your evidence instead of promising complete

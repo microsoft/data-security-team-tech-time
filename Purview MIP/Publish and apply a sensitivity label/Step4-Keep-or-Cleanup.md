@@ -99,7 +99,7 @@ If your tenant owner wants the label deleted:
 
 | Item | Cleanup |
 | --- | --- |
-| `ttt-label-positive.docx` and `ttt-label-control.docx` | On the remove path, delete only these two files and then the empty `TTT-Label-Lab` folder |
+| `ttt-label-positive.docx` and `ttt-label-control.docx` | On the remove path, use the exact folder recorded in Step 3. Delete only these two files, then the empty run folder. |
 | Any copies you uploaded, emailed or synchronized by mistake | Delete only the lab copies; their recycle bins and version history can retain them for a while |
 | Lab label policy | Deleted in [4.3](#43-remove-path-unpublish-the-lab-label) |
 | Lab label | Unpublished; deleted only if you chose to in [4.4](#44-decide-whether-to-delete-the-label) |

@@ -81,7 +81,7 @@ assignments that are removed automatically when they expire.
 | Read matched file content in simulation results (optional) | The **Data Classification Content Viewer** role, included in the **Content Explorer Content Viewer** role group. Global admins don't have it by default. You can complete the lab from counts and file names without it. |
 | Review the auto-labeling review pages | One of **Compliance Administrator**, **Compliance Data Administrator**, **Information Protection Admin** or **Information Protection Analyst**. |
 | Review Activity explorer | A supported role such as **Information Protection Analyst**, ideally held by a separate reviewer. |
-| Upload, delete and empty recycle bins for the test files | Owner of the **test site only**. Don't request SharePoint Administrator for this. |
+| Upload and delete the test files; remove their individual recycle-bin entries if required | Owner of the **test site only**. Don't request SharePoint Administrator for this. |
 | Open the files and observe labels | The licensed test user's ordinary account as a site member, with no administrative role. |
 
 > 💡 **Why** Splitting policy authoring, evidence review and file activity

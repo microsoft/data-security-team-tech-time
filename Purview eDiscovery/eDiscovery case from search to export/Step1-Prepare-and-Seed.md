@@ -56,10 +56,12 @@ Ask the role administrator to:
 
 1. Sign in to the [Microsoft Purview portal](https://purview.microsoft.com).
 2. Go to **Settings** > **Role groups** and select **eDiscovery Manager**.
-3. Select **Edit**. Under the **eDiscovery Manager** subgroup, select
-   **Choose users**, add `<your-handle>` only, then complete the wizard.
-4. Record the date and time of the assignment and the planned removal date in
-   your cleanup inventory.
+3. Check whether `<your-handle>` already belongs to the **eDiscovery Manager**
+   subgroup. If so, record that access as pre-existing and leave it unchanged.
+   Otherwise, select **Edit** > **eDiscovery Manager** > **Choose users**,
+   add only `<your-handle>` and complete the wizard.
+4. For a new assignment, record the grant time and planned removal date in
+   your cleanup inventory. Step 5 removes only access granted for this run.
 
 Role changes can take time to apply. If the eDiscovery solution or a case
 action is unavailable later, the operator can open **Help** in the portal and
@@ -131,8 +133,11 @@ Seed in this order:
 3. As `<test-user-1>`, in Teams, start a 1:1 chat with `<test-user-2>` and send
    P3, then C2 as a separate message.
 4. As `<test-user-1>`, in OneDrive, create and save `Lab-P4.docx` and
-   `Lab-C3.docx` in the root of **My files**. Do not share them.
-5. Note the UTC date and time when you finished seeding.
+   `Lab-C3.docx` in **My files**. If either name already exists, create a new
+   private run folder and save both there; don't replace any existing file.
+   Do not share them.
+5. Record the paths, subjects, test accounts and UTC send or creation times
+   in your seed table. You'll use these to identify only this run's items in Step 5.
 
 > 💡 **Why** Each control item tests something different. C1, C2 and C3 prove
 > that the search does not simply return everything in the two users' data
@@ -174,7 +179,7 @@ before changing anything.
 ---
 ## ✅ What you built
 
-- [ ] The operator is a member of the **eDiscovery Manager** subgroup only, with a recorded removal date.
+- [ ] The operator uses the **eDiscovery Manager** subgroup; the inventory identifies existing access or a removal date for a new grant.
 - [ ] I have a unique marker and a different near-miss value, both made only of letters and digits.
 - [ ] Items P1–P4 and C1–C4 exist, and I recorded the seeding time in UTC.
 - [ ] My private record lists every lab-created item for cleanup, including the optional C5.

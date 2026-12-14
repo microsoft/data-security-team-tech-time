@@ -97,10 +97,10 @@ As the site owner:
 1. Delete the three files and the **TTT-autolabel-lab01** folder from the
    document library.
 2. Open the site's **Recycle bin**. Deleted items go there first.
-3. If your process requires removing them from the site entirely, delete them
-   from the first-stage recycle bin. They then move to the second-stage,
-   site collection recycle bin, which needs owner or admin permissions to
-   empty.
+3. If your process requires further removal, select **only this run's entries**
+   in the first-stage recycle bin. If the second-stage site collection recycle
+   bin is not available to you, record what remains and ask its administrator
+   to remove those specific entries. Never empty either bin.
 4. Record what you deleted and when.
 
 Learn notes that SharePoint keeps deleted items for 93 days from the original
@@ -111,8 +111,7 @@ to bypass retention; record it as residual data.
 
 Finally, delete the local copies of the synthetic files from your device.
 
-> ⚠️ **Watch out** Delete only the lab folder and its files. Don't empty the
-> whole recycle bin if it holds other people's items, and don't delete the
+> ⚠️ **Watch out** Delete only the lab folder and its files. Don't delete the
 > test site to make cleanup look complete.
 
 ---

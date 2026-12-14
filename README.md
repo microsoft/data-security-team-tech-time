@@ -5,40 +5,44 @@ Each lab explains why a control matters, then walks you through configuring,
 testing and cleaning it up in an authorized test tenant, using synthetic data
 only.
 
-**Status: ten draft labs across seven modules are available for authorized
-testing.** Every lab has been checked against current public Microsoft Learn
-documentation, but none has yet been executed in a live tenant, so no
-product-validation results are claimed. The remaining six modules are planned.
+**Ten draft labs are available across seven modules.** They have been checked
+against public Microsoft Learn documentation; none has been tested in a live
+tenant yet. Six more modules are planned.
 
-Start with [START-HERE](START-HERE.md) for the recommended order. Authors should
-read [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md).
-The [authoring example](templates/Lab%20Authoring/README.md) is not curriculum.
+New to Purview? Start with [Publish and apply a sensitivity label](Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md).
+You'll check the result yourself by reopening two documents in Word. Allow
+about 50 minutes of hands-on time **plus up to 24 hours** for policy delivery.
+See [Start here](START-HERE.md) to choose a different lab.
 
 ## Before you start
 
-- Use an isolated, nonproduction tenant that you are authorized to change.
-  Never run these exercises against production data or someone else's tenant.
+- You don't need to work at Microsoft. You can read the guides without a
+  Purview licence. To run a lab, sign in to the Purview portal with an account
+  in an **isolated nonproduction tenant you are authorized to change**, with
+  the licences and roles listed in that lab. No Microsoft-internal access is
+  needed. Never run these exercises against production data.
 - Use synthetic documents, messages and identities only. Each lab says what to
   prepare and how to recognize a correct test result.
 - Check each lab's licensing, least-privilege roles, costs, processing waits
   and cleanup before you begin. Some services take hours to show results.
 - `draft` means the instructions have not yet been established as working in a
   recorded live run. If a step does not match what you see, open a
-  [broken-lab report](.github/ISSUE_TEMPLATE/broken-lab.md) with sanitized details.
-- Ran a lab end to end? Share a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
-  First live runs can come from Microsoft employees, Microsoft MVPs or
-  customers; each report records who ran it, and a maintainer uses it to
-  move the lab from `draft` to `validated`.
+  [broken-lab report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=broken-lab.md).
+  Include the step, what you expected and what you saw. Don't post tenant
+  details or screenshots with real identities.
+- Ran a lab end to end? [Open a lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md)
+  using your GitHub account, or select **Issues → New issue → Lab test report**.
+  If the template isn't listed, open a blank issue and include the lab, date,
+  steps that passed or failed, and what was left after cleanup. Anyone may
+  report a run, including Microsoft employees, MVPs and customers.
 
 ---
 ## Catalogue
 
-Order is for navigation, not a claim about product dependencies. Abbreviated
-module names are preserved as agreed; exact terminology and supported product
-scope must be confirmed against current public documentation during authoring.
+Choose a workload below. **Planned** means there isn't a lab for that module yet.
 
 <!-- catalogue:start -->
-| Module | Status | Real labs |
+| Module | Status | Labs |
 | --- | --- | --- |
 | [Purview DLP](Purview%20DLP/README.md) | Draft labs available | 2 drafts; not product-validated |
 | [Purview IRM](Purview%20IRM/README.md) | Draft labs available | 2 drafts; not product-validated |
@@ -216,7 +220,7 @@ for remaining publication checks.
 
 Release approval and PR review do not mean a lab has been tested. Labs can
 ship as `draft`. Microsoft employees, Microsoft MVPs and customers can run
-one in an authorized test tenant and submit a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
+one in an authorized test tenant and [report the result](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md).
 A maintainer reviews the result and cleanup before marking the lab
 [`validated`](GOVERNANCE.md#who-can-validate-a-lab).
 

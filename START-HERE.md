@@ -12,11 +12,15 @@ Read [Lab Foundations](Lab%20Foundations/README.md) before selecting an
 exercise. Use only an authorized, isolated nonproduction environment. A lab
 marked draft is not known to work; even validated labs must be checked against
 your current licensing, roles, environment, costs, and test date. If you run a
-lab end to end, share a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md) to help validate it.
+lab end to end, [open a lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md) with your results and cleanup.
 
-New to Purview? A good first path is DSPM to see where sensitive data is
-exposed, then a sensitivity label, then Cloud DLP. Every lab can also be taken
-on its own if you bring the listed prerequisites.
+For a first hands-on result, try [Publish and apply a sensitivity label](Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md).
+You'll publish one label to one test user and check it in desktop Word. Allow
+about 50 active minutes plus up to 24 hours for the policy to arrive.
+If you want to find where sensitive data is exposed first, choose
+[Data risk assessment with DSPM](Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md):
+its two assessment waits total **at least four days**, separate from the
+50 active minutes.
 
 ---
 ## Provisional phases
@@ -32,7 +36,7 @@ evidence supports a better sequence.
 | Build posture | Beginner; ~50 active minutes plus two waits of at least 48 hours | [Data risk assessment with DSPM](Purview%20DSPM/Data%20risk%20assessment%20with%20DSPM/README.md) | draft; needs DSPM set up with auditing on, the Compliance Administrator role and a dedicated SharePoint test site with synthetic files; no prior lab required |
 | Explore protection | Classify, label and prevent loss of sensitive data | [Purview MIP](Purview%20MIP/README.md), [Purview DLP](Purview%20DLP/README.md), [Purview IRM](Purview%20IRM/README.md) | Six draft labs below |
 | Build labelling | Beginner; ~50 active minutes plus up to 24 hours for policy delivery | [Publish and apply a sensitivity label](Purview%20MIP/Publish%20and%20apply%20a%20sensitivity%20label/README.md) | draft; needs a label administrator role and a licensed non-admin test user on Windows with desktop Word; no prior lab required |
-| Build labelling | Intermediate; ~55 active minutes plus up to 12 hours of simulation | [SharePoint auto-labeling from simulation to enforcement](Purview%20MIP/SharePoint%20auto-labeling%20from%20simulation%20to%20enforcement/README.md) | draft; needs the published label from the label lab, an existing SIT verified on synthetic files, sensitivity labels turned on for SharePoint and OneDrive, auditing on and one test site |
+| Build labelling | Intermediate; ~55 active minutes plus up to 12 hours of simulation | [SharePoint auto-labeling from simulation to enforcement](Purview%20MIP/SharePoint%20auto-labeling%20from%20simulation%20to%20enforcement/README.md) | draft; needs a suitable published label (your own test label or one from the label lab), an existing sensitive information type (SIT) verified on synthetic files, sensitivity labels turned on for SharePoint and OneDrive, auditing on and one test site |
 | Build protection | Intermediate; ~58 active minutes plus about 1 hour for policy sync | [Cloud DLP policy tips across Microsoft 365](Purview%20DLP/Cloud%20DLP%20policy%20tips%20across%20Microsoft%20365/README.md) | draft; needs an existing SIT with verified synthetic content, two test users, a lab Microsoft 365 group, SharePoint, OneDrive and Teams, and an E5-level licence for Teams DLP; no prior lab required |
 | Build protection | Intermediate; ~55 active minutes; simulate, enforce and roll back | [Endpoint DLP from audit to block](Purview%20DLP/Endpoint%20DLP%20from%20audit%20to%20block/README.md) | draft; needs an existing SIT or published file label, prepared synthetic files, an authorized test tenant, licensed test user and Windows 11 device; no prior lab required |
 | Build insider risk | Intermediate; ~55 active minutes | [Data leaks policy for a scoped test user](Purview%20IRM/Data%20leaks%20policy%20for%20a%20scoped%20test%20user/README.md) | draft; needs an IRM licence, auditing on, a licensed test user with a mailbox, an authorized external test mailbox and IRM owner sign-off; the Cloud DLP lab is optional as a trigger; no prior lab required |
@@ -48,14 +52,11 @@ evidence supports a better sequence.
 ---
 ## Planning map
 
-This map shows the draft labs and the planned topics. Dotted arrows mean
-recommended preparation or standalone entry; there are currently **no asserted
-required lab dependencies**, because no lab has live-test evidence yet. Labs
-reached from the entry node can be started on their own. For additional labs,
-add a node and an edge here: solid arrows mean evidence-backed required
-prerequisites, dotted arrows mean recommended preparation. A lab without incoming
-lab dependencies connects from the entry node and uses the `standalone` class.
-Record reciprocal links in both affected labs.
+Use the table above if you prefer a text version of the map. Dotted arrows
+are suggested routes, not mandatory previous labs. **What you bring still
+matters:** auto-labeling needs a suitable published label, and IRM case triage
+needs a test alert. If you already have the required item, go straight to
+that lab; otherwise follow the suggested earlier lab to prepare it.
 
 ```mermaid
 flowchart TD

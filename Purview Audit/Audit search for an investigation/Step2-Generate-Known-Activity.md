@@ -22,8 +22,8 @@ check. On the workstation you will use as `<test-user-1>`, create two small
 text files containing obviously synthetic content:
 
 ```powershell
-$dir = Join-Path $HOME 'TTT-Audit-lab01'
-New-Item -ItemType Directory -Path $dir -Force | Out-Null
+$runName = 'TTT-Audit-' + [guid]::NewGuid().ToString('N')
+$dir = (New-Item -Path $HOME -Name $runName -ItemType Directory -ErrorAction Stop).FullName
 'Synthetic Contoso lab file for an audit search exercise. No real data.' |
     Set-Content -Path (Join-Path $dir 'TTT-Audit-lab01-report.txt')
 'Synthetic control file. Uploaded once; never opened, shared or renamed.' |
@@ -31,7 +31,8 @@ New-Item -ItemType Directory -Path $dir -Force | Out-Null
 Get-ChildItem $dir
 ```
 
-Add the local folder to your cleanup inventory.
+Record the full path (`$dir`) in your cleanup inventory. Use only a test
+location without these filenames in A1; never accept an overwrite prompt.
 
 > 💡 **Why** The **control** file is uploaded but then left alone. If the
 > search later shows it being opened, downloaded or shared, something other

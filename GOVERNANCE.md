@@ -56,9 +56,11 @@ a human's **Approve** review.
 
 Checked items are confirmed settings. A separate test PR verifies how the rules
 behave; it does not validate any Purview lab.
+These are maintainer tasks, not prerequisites for reading, running or reporting
+a lab. Contributors do not need access to the publisher's internal records.
 
 - [ ] Complete the original repository onboarding process.
-- [ ] Before making the repository public, verify all compliance steps in the Legal client guidance at the bottom of the Legal review tab.
+- [ ] Before changing visibility, the publishing administrator checks the conditions attached to the approved legal review, completes any outstanding actions and records the outcome without posting private records.
 - [ ] Determine whether additional review or approvals apply to privacy, machine learning, AI, or model content; complete any applicable requirements before publication.
 - [x] Create or identify the real contributor team and verify its direct Write access.
 - [ ] Verify member eligibility, least privilege, and consenting steward records.
@@ -118,7 +120,7 @@ changes; do not promise a freshness service level before the team agrees one.
 The first live run of a lab does not have to come from the authoring team.
 Microsoft employees, Microsoft MVPs and customers can each run a draft lab in
 an authorized nonproduction environment and submit a
-[lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
+[lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md).
 
 A maintainer reviews each report. When it records expected and observed results
 for every step and successful cleanup, the maintainer may change the lab to
