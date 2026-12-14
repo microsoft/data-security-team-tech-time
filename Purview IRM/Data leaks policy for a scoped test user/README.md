@@ -146,7 +146,7 @@ to change the repository's release status.
 | Changes | Replaced demo-tenant assumptions, select-all indicators, broad user scope, seeded activity and automation with a recorded baseline, a minimal indicator set, one included test user, one benign synthetic signal and explicit readiness gates. HR connectors, departing-user policies and demo seeding are excluded. Added least-privilege roles, honest alert recording, waits and cleanup. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, tenant details or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners create their own synthetic attachment; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare roles and review settings](Step1-Prepare-Roles-and-Settings.md) →

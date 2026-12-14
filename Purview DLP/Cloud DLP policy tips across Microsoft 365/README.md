@@ -162,7 +162,7 @@ to publish other local materials or to change the repository's release status.
 | Changes | Replaced the retired compliance portal, demo-tenant personas, template-based rollout and sharing to outside recipients with the current Purview portal, one custom policy scoped to a lab group and one test site, internal-only tests and an off → simulation → enforce → off sequence. SIT creation is a prerequisite and is excluded. Added licensing, least-privilege roles, waits, evidence correlation and cleanup. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, tenant details or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners supply synthetic content appropriate to their existing SIT; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare the test scope and baseline](Step1-Prepare-Scope-and-Baseline.md) →

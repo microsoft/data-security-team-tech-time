@@ -161,7 +161,7 @@ local materials or to change the repository's release status.
 | Changes | Replaced the demo tenant, demo personas, retired portal paths and ready-made sample files with explicit prerequisites, the Microsoft Purview portal, a one-site scope and learner-made synthetic files. The SIT and published label are prerequisites; their creation, tuning and publishing are excluded. Added current Learn facts on simulation, timing, label precedence, roles and licensing, an expected-versus-observed record, and an honest cleanup that keeps applied labels in view. The sources' label-removal and Exchange scenarios are not included. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, sample files, tenant details or persona names are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners supply synthetic files appropriate to their existing SIT; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare the test site and files](Step1-Prepare-Test-Site.md) →

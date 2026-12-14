@@ -38,7 +38,7 @@ For an actual lab, record last-tested date, consenting stewards, tested
 prerequisites, synthetic evidence, limitations and cleanup results on its landing
 page. Use needs-review if earlier evidence is no longer reliable.
 
-Before requesting peer approval, verify rights and disclosure authorization for
+Before merging, verify rights and disclosure authorization for
 any reused material, run content checks, and update all navigation surfaces.
 Return to [START-HERE](../../START-HERE.md#for-contributors) for the contributor
 path; this example has no dependent curriculum lab.
@@ -49,7 +49,7 @@ path; this example has no dependent curriculum lab.
 - [ ] I reconciled the exact example inventory and confirmed cleanup.
 - [ ] I have not claimed a product test or licensing entitlement.
 - [ ] I know which lifecycle evidence a real lab needs.
-- [ ] I will seek non-author peer approval and re-review after changes.
+- [ ] I know which checks must pass before merge and which evidence is needed to mark a lab validated.
 
 ---
 ## References

@@ -153,7 +153,7 @@ publish other local materials or to change the repository's release status.
 | Changes | Replaced demo-tenant personas, preloaded scenarios and broad administrator access with one scoped test alert, a dedicated reviewer account, temporary least-privilege role groups and pseudonymized usernames. Case actions that reach people or create other resources are explained, not executed. The retiring data risk graph is excluded. Added a structured triage note, evidence, waits and honest cleanup. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, tenant details, persona names or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. The learner supplies an alert produced by their own scoped test policy; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare least-privilege review access](Step1-Prepare-Review-Access.md) →

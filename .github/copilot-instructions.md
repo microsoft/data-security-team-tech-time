@@ -24,4 +24,5 @@ validation. Report validation limits honestly.
 
 No deployment workflows, credentials, elevated PR execution or blanket Admin.
 Do not add placeholder CODEOWNERS or claim documented controls are live.
-One qualified authorized non-author peer approves; changes need re-review.
+Use a PR for every change to `main`. Peer approval is optional; the required
+content check must pass and review conversations must be resolved before merge.

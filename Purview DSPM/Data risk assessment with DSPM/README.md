@@ -153,7 +153,7 @@ local materials or to change the repository's release status.
 | Changes | Replaced the demo tenant, its preloaded scenario content and its preview-era descriptions with an authorized test tenant, one learner-seeded test site and a single learner-owned link. Removed agent and Security Copilot dependencies from the core path, made item-level scanning an owner-approved option, and added least-privilege roles, honest waits, an expected-versus-observed record and cleanup. Updated product status to the generally available DSPM experience verified on 2026-12-08. |
 | Source assets and notices | The original note remains unchanged locally. No original prose, screenshots, scripts, tenant details, scenario or project names, or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners create their own synthetic files; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare the test site and access](Step1-Prepare-Test-Site.md) →

@@ -212,9 +212,11 @@ the module table/order, and [START-HERE](START-HERE.md) phases and dependency ma
 ## Release status
 
 The initial Data Security release passed legal review and received business
-approval. The `Protect main` ruleset is active: merging requires one approval
-from someone other than the author, resolved review conversations and a passing
-**Content checks** job. See the [live control record](GOVERNANCE.md#live-control-record)
+approval. We welcome [good-faith contributions](GOVERNANCE.md#contribution-and-review)
+so defenders can share and improve guidance without waiting for a formal
+review. Changes to `main` still go through a PR: **Content checks** must pass
+and review conversations must be resolved. Peer approval is optional.
+See the [live control record](GOVERNANCE.md#live-control-record)
 for the settings and the [admin checklist](GOVERNANCE.md#admin-activation-checklist)
 for remaining publication checks.
 

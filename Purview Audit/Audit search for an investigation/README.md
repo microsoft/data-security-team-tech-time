@@ -147,7 +147,7 @@ repository's release status.
 | Changes | Replaced the playbook's demo-specific scenarios with a self-generated, timed ground truth on synthetic files. Added a read-only auditing check, least-privilege roles, UTC handling, ingestion waits, export parsing, retention, an optional automation note and cleanup. |
 | Source assets and notices | The original note remains unchanged locally. No original prose, scripts, tenant details, search catalog identifiers or scenario names are redistributed; the source acknowledgment is retained above. |
 | New content | Instructions and the PowerShell snippet are newly authored using the cited public technical guidance. Learners create their own synthetic files; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare access and verify auditing](Step1-Prepare-and-Verify.md) →

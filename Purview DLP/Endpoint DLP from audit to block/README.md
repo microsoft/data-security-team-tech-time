@@ -160,7 +160,7 @@ local materials or to change the repository's release status.
 | Changes | Replaced demo-tenant dependencies, tenant-wide Intune assignments, default-policy edits and RDP transfer with explicit prerequisites, local-script onboarding, narrow user/device scope, local printing and audit-first verification. SITs or published file labels and prepared synthetic files are prerequisites; their creation, tuning and publishing are excluded. Added controls, waits, costs and cleanup. |
 | Source assets and notices | The original document remains unchanged locally. No original prose, screenshots, scripts, tenant details or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners supply synthetic files appropriate to their existing SIT or label; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare and onboard the test device](Step1-Prepare-and-Onboard.md) →

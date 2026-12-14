@@ -2,12 +2,12 @@
 
 Build understandable, reproducible learning for a smart learner new to the topic.
 Explain why an action matters and what evidence shows it worked. Contributions
-are welcome across modules. Follow [GOVERNANCE](GOVERNANCE.md) for peer review.
+are welcome across modules. See [how we work in good faith](GOVERNANCE.md#contribution-and-review).
 
 ## The contribution process
 
-A **pull request (PR)** asks teammates to review your proposed changes before
-they become part of `main`, the shared version of the repository. Opening a pull
+A **pull request (PR)** shows what you propose changing in `main`, the shared
+version of the repository, and gives others a place to offer feedback. Opening a pull
 request does **not** merge it or publish the repository.
 
 1. **Create a branch from the latest `main`.** If you don't have write access,
@@ -18,7 +18,7 @@ request does **not** merge it or publish the repository.
    uploads it to GitHub. If editing on the GitHub website, save to your working
    branch rather than directly to `main`.
 3. **Check the changes.** Run the [local content checks](#local-content-checks)
-   and complete the [review checklist](#before-requesting-review). A real lab
+   and complete the [author checklist](#before-merging). A real lab
    also needs authorized hands-on testing before it can be called validated.
    That run can come from the author or from a
    [lab test report](https://github.com/microsoft/data-security-team-tech-time/issues/new?template=lab-test-report.md); see
@@ -27,23 +27,21 @@ request does **not** merge it or publish the repository.
    base set to this repository's `main` and compare set to your working branch
    (choose **compare across forks** if needed). Fill in the description
    template. Use a draft while work is incomplete, then mark it **Ready for review**.
-5. **Get a review.** Content checks run automatically. The base branch's
-   [CODEOWNERS](.github/CODEOWNERS) names the contributor team. If no reviewer
-   is requested when the PR is ready, leave a comment asking a maintainer to
-   request one. You don't need access to the team's directory. One qualified,
-   authorized reviewer other than the author must approve.
-6. **Address feedback on the same branch.** Push corrections to update the same
-   pull request. Ask for re-review after changes; an earlier approval is not
-   approval of new work.
-7. **Merge when ready.** After peer approval, resolved feedback and all required
-   controls pass, an authorized contributor, including the author, may merge.
+5. **Invite feedback where it helps.** GitHub uses [CODEOWNERS](.github/CODEOWNERS)
+   to notify the contributor team. If you want another perspective, name the
+   step or decision you'd like someone to look at. A response is optional.
+6. **Address feedback on the same branch.** Push corrections to the PR and
+   resolve review conversations after addressing them.
+7. **Merge when ready.** Once **Content checks** passes and review conversations
+   are resolved, anyone with merge permission can merge, including the author.
+   No independent approval is required. If you contributed from a fork and
+   can't merge, leave the ready PR for a maintainer.
    Merging brings the changes into `main`; it does not change repository visibility.
 
 **For reviewers:** Open **Files changed**, read the changes and use the `+` beside
 a line to leave a specific comment. Choose **Review changes**, then **Approve**
 when ready or **Request changes** when corrections are needed, and **Submit review**.
-Choose **Comment** for discussion without approving or blocking the change.
-A comment or a passing automated check is not a human approval.
+Choose **Comment** if you just want to share a suggestion.
 
 See [what is automated](GOVERNANCE.md#what-is-automated) for what GitHub handles
 and what still needs human judgment. Branch protections must be configured and
@@ -108,7 +106,7 @@ provenance near references. Do not insert extra level-two sections that disrupt
 the order. Levels are Beginner, Intermediate, or Advanced.
 
 The template's **Lab detail / This lab** table is an information card for readers,
-not a setup task. The author fills it in before requesting review and updates it
+not a setup task. The author fills it in before opening a PR and updates it
 after testing or changes. Keep `draft`, `Not tested` and `Unassigned` where
 appropriate rather than implying evidence or a maintainer's consent.
 
@@ -218,10 +216,10 @@ accessibility, or external link reachability. Review these manually; never mark
 a lab validated solely because checks pass.
 
 ---
-## Before requesting review
+## Before merging
 
 Check the entire diff, including images and assets, for sensitive data and
-unapproved reuse. Run the checks; then perform the actual authorized lab and
-cleanup if claiming validated status. Ask one qualified authorized peer other
-than yourself to approve. New changes invalidate approval and need re-review.
-Merge only after the intended controls are verified and satisfied.
+unapproved reuse. Run the checks on the final changes. For an untested lab,
+keep `draft` and state what still needs testing. Claim `validated` only with
+a recorded authorized run and successful cleanup. Address any safety concern
+before merging; optional review does not waive rights or disclosure requirements.

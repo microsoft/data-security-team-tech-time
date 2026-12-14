@@ -155,7 +155,7 @@ repository's release status.
 | Changes | Rebuilt for the current eDiscovery experience in the Microsoft Purview portal: statistics instead of collections, data sources at case level, processes instead of jobs and the unified export flow. Replaced demo personas, demo mailbox content, hold notifications, non-Microsoft 365 data uploads and storage transfer steps with two test users, a unique synthetic marker, control items and local verification. Holds are explained but not placed. Added least-privilege roles, waits, an expected-versus-observed record, protected data handling and cleanup. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, tenant details, demo personas or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners create their own synthetic content; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Prepare access and seed test content](Step1-Prepare-and-Seed.md) →

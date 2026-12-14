@@ -132,8 +132,9 @@ Contribute across the repository; modules are not ownership silos.
    table and suggested order, this phase table, and the map together.
 5. Follow the [contribution walkthrough](CONTRIBUTING.md#the-contribution-process):
    run `python tools/validate_content.py`, inspect the changes, and open a
-   **pull request (PR)** to propose them for review before merging into `main`.
-   One qualified authorized peer other than the author must approve.
+   **pull request (PR)**. Peer feedback is welcome. Once **Content checks**
+   passes and review conversations are resolved, a contributor with merge
+   permission can merge without a second person's approval.
 
 Prerequisite and next-step links must work in both directions. End-to-end labs
 link to existing module steps rather than copying their instructions.

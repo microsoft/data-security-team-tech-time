@@ -148,7 +148,7 @@ repository's release status.
 | Changes | Replaced the older portal experience, a retain-then-delete retention label, an auto-apply label policy built from a regulatory template and an all-sites SharePoint scope with one retain-only retention policy, a static scope of one new test site, a distribution readiness gate, user-driven edit and delete tests and an honest release. Retention labels, auto-apply policies and deletion settings are explained as concepts or excluded. Added least-privilege roles, waits, costs and cleanup. |
 | Source assets and notices | The original document remains unchanged locally. No original prose, screenshots, scripts, tenant details or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners create their own synthetic files; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Plan a safe retention scope](Step1-Plan-Safe-Scope.md) →

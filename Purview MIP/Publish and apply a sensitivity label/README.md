@@ -153,7 +153,7 @@ publish other local materials or to change the repository's release status.
 | Changes | Replaced demo-tenant accounts, demo personas and broad publishing with one dedicated test user, a files-only non-encrypting label and a test-only policy without default or mandatory labeling. Removed encryption, auto-labeling, container labels and client add-ins. Added the label scheme check, priority guidance, readiness checks, a control file, optional reporting checks and a keep-or-remove cleanup. |
 | Source assets and notices | The original documents remain unchanged locally. No original prose, screenshots, scripts, tenant details or packaged assets are redistributed; the source acknowledgement is retained above. |
 | New content | Instructions are newly authored using the cited public technical guidance. Learners type their own synthetic text; no source assets are bundled. Repository content and code terms remain as described in the [licensing notice](../../README.md#licensing). |
-| Approval boundary | Adaptation permission does not establish product validation, peer approval or public-release approval; [governance](../../GOVERNANCE.md) still applies. |
+| Approval boundary | Permission to adapt the source is not proof the lab works or authorization for public release. See [governance](../../GOVERNANCE.md). |
 
 ---
 > **Ready?** Start with [Step 1 — Create a lab-only sensitivity label](Step1-Create-Lab-Label.md) →

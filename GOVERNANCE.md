@@ -6,16 +6,20 @@ publication. Verified settings are recorded separately below.
 
 ## Contribution and review
 
-Contribution is repository-wide. A **pull request (PR)** proposes changes for
-review before they are merged into `main`, the shared version of the repository.
-Every pull request needs approval from one qualified, authorized teammate
-**other than its author**. Changes after approval require
-re-review. Any authorized contributor, including the author, may merge after
-required controls pass. Operational owners are not mandatory individual
-reviewers. No routine bypass is intended.
+We share practical security guidance early so defenders can try it and tell
+us what works. People contribute in good faith alongside their day jobs.
+For an author, that means saying what you tested, what you expect to happen,
+and what you still don't know. An untested lab can be shared as `draft`.
 
-The [contribution walkthrough](CONTRIBUTING.md#the-contribution-process) explains
-branches, commits, review comments, approval and merging in practical terms.
+Every change to `main` goes through a **pull request (PR)**. Peer review is
+welcome, not required. Once **Content checks** passes and review conversations
+are resolved, anyone with merge permission, including the author, may merge
+without waiting for a second person. If a change could affect data or access
+and you're unsure it's safe, leave it out or ask for help before merging.
+
+Readers can contribute after publication too: report a step that didn't work,
+share a test result, or open a PR with a correction. The
+[contribution walkthrough](CONTRIBUTING.md#the-contribution-process) explains how.
 
 The dedicated contributor team has **Write**, not blanket Admin.
 Administrative permissions should be limited to people who need to manage the
@@ -27,29 +31,21 @@ proposals for team agreement, not service commitments.
 ---
 ## What is automated
 
-Automate the repetitive checks and review requests, not the peer's judgment.
-
 | Part of the process | Automatic help | Human responsibility |
 | --- | --- | --- |
 | Content checks | The existing workflow checks structure and links when a pull request opens or receives new commits. | Fix failures and check accuracy, safe execution, evidence and reuse rights. |
-| Reviewer requests | [CODEOWNERS](.github/CODEOWNERS) on `main` names the contributor team. GitHub normally requests that team when a pull request opens or a draft is marked ready for review. | Check that the request appears. One qualified authorized teammate other than the author reviews and approves. |
-| Approval and merge | Neither is automated by this configuration. | Address feedback, obtain fresh approval after changes, and merge only after the required controls pass. |
+| Reviewer requests | [CODEOWNERS](.github/CODEOWNERS) invites the contributor team to review a ready PR. | Anyone with relevant experience can offer feedback. A team member does not have to respond before merge. |
+| Merge | GitHub requires the content check and resolution of review conversations. It does not merge automatically. | A contributor with merge permission checks the final changes, addresses feedback and merges. |
 
 The CODEOWNERS rule covers the whole repository, including the CODEOWNERS file
-itself, with `@microsoft/data-security-team-tech-time-contributors`. It requests
-the team, not approval from every member, and does not create module ownership
-silos. The team's visibility and direct Write access were verified before adding
-the rule.
+itself, with `@microsoft/data-security-team-tech-time-contributors`. The team
+can review changes across modules; CODEOWNERS does not grant access or make
+the team's approval mandatory.
 
 GitHub reads CODEOWNERS from the pull request's **base** branch, not from its
 proposed changes. When the draft-labs PR was marked ready, GitHub requested
 the contributor team named on `main`. A request is not an approval. See
 [GitHub's CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
-
-CODEOWNERS does not grant access or enforce an approval requirement by itself.
-Required reviews, checks and stale-approval handling need separate administrator
-configuration. Passing checks, bot reviews and a **Comment** review do not replace
-a human's **Approve** review.
 
 ---
 ## Admin activation checklist
@@ -64,19 +60,14 @@ a lab. Contributors do not need access to the publisher's internal records.
 - [ ] Determine whether additional review or approvals apply to privacy, machine learning, AI, or model content; complete any applicable requirements before publication.
 - [x] Create or identify the real contributor team and verify its direct Write access.
 - [ ] Verify member eligibility, least privilege, and consenting steward records.
-- [x] Require PRs on `main` with at least one different authorized peer approval.
-- [x] Configure dismissal of stale approvals on new reviewable commits.
+- [x] Require PRs on `main` with zero required approvals. Keep review optional.
+- [x] Dismiss any voluntary approval when new reviewable commits are pushed.
 - [x] Require the successful **Content checks** job from GitHub Actions.
 - [x] Require resolution of review conversations.
 - [x] Block force pushes and branch deletion; leave the ruleset bypass list empty.
-- [ ] Review fork-PR approval and Actions settings; use read-only default workflow permissions.
+- [ ] Check whether GitHub Actions needs a maintainer to authorize a workflow run from a fork. Keep default workflow permissions read-only. This is separate from approving a PR.
 - [x] Verify that the team named in CODEOWNERS on `main` is requested on a ready-for-review pull request.
-- [ ] Exercise the configured controls, including re-review after a new commit, with an authorized disposable test PR and record the results.
-
-The CODEOWNERS file names the verified contributor team, not a placeholder.
-If enabling required code-owner review, ensure its team membership
-supports repository-wide peer review without unintentionally creating silos.
-Branch controls do not assess reviewer qualifications; the team must do that.
+- [ ] Exercise the configured controls with a disposable test PR and record whether a failing check or an unresolved conversation blocks merge.
 
 ---
 ## Live control record
@@ -89,8 +80,8 @@ tenant identifiers, screenshots or credentials.
 | --- | --- | --- | --- | --- |
 | Onboarding | Complete | Unverified | Not recorded | None |
 | Contributor team | Dedicated team with Write | Verified: visible team with direct Write, not Admin | 2026-11-09 | GitHub API confirmed the team slug, closed visibility and repository Write grant |
-| Main PR review | One different qualified peer | `Protect main` active; one approval required | 2026-12-14 | Effective rules on `main` require a PR; the lab PR reports review required |
-| Stale approval handling | Dismiss and re-review | Configured | 2026-12-14 | Effective PR rule dismisses stale approvals on push; behavior not separately exercised |
+| Main PR review | PR required; peer approval optional | `Protect main` active; zero required approvals | 2026-12-14 | The effective PR rule specifies `required_approving_review_count: 0` and does not require code-owner approval |
+| Stale approval handling | Dismiss voluntary approvals on new changes | Configured | 2026-12-14 | Effective PR rule dismisses stale approvals on push; behavior not separately exercised |
 | Required checks | Content checks | Configured | 2026-12-14 | `Content checks` from GitHub Actions is required on `main` |
 | Conversations | Resolved before merge | Configured | 2026-12-14 | Effective PR rule requires review thread resolution |
 | Force push / deletion | Blocked | Configured | 2026-12-14 | Effective rules on `main` block non-fast-forward updates and deletion |
@@ -130,8 +121,8 @@ example `2027-01-15, Microsoft MVP run`, with a portable summary in
 organization only with their consent. A report that shows a failure leads to a
 fix or to `needs-review`.
 
-Test reports validate lab behavior; they do not replace the peer approval that
-every pull request needs.
+A merge is not a test result. Neither optional peer review nor a passing
+content check is evidence that a draft lab works in a live tenant.
 
 ---
 ## Rights, conduct and reporting
