@@ -32,7 +32,7 @@ Automate the repetitive checks and review requests, not the peer's judgment.
 | Part of the process | Automatic help | Human responsibility |
 | --- | --- | --- |
 | Content checks | The existing workflow checks structure and links when a pull request opens or receives new commits. | Fix failures and check accuracy, safe execution, evidence and reuse rights. |
-| Reviewer requests | Once [CODEOWNERS](.github/CODEOWNERS) is on the base branch, normally `main`, GitHub requests the contributor team when a non-draft pull request opens or a draft is marked ready. | One qualified authorized teammate other than the author reviews and approves. |
+| Reviewer requests | [CODEOWNERS](.github/CODEOWNERS) on `main` names the contributor team. GitHub normally requests that team when a pull request opens or a draft is marked ready for review. | Check that the request appears. One qualified authorized teammate other than the author reviews and approves. |
 | Approval and merge | Neither is automated by this configuration. | Address feedback, obtain fresh approval after changes, and merge only after the required controls pass. |
 
 The CODEOWNERS rule covers the whole repository, including the CODEOWNERS file
@@ -41,10 +41,9 @@ the team, not approval from every member, and does not create module ownership
 silos. The team's visibility and direct Write access were verified before adding
 the rule.
 
-**Activation matters:** GitHub reads CODEOWNERS from the pull request's **base**
-branch, not from its proposed changes. The initial pull request adding this file
-still needs a manually requested reviewer. After merging it into `main`, verify
-automatic requests on a subsequent ready-for-review pull request. See
+GitHub reads CODEOWNERS from the pull request's **base** branch, not from its
+proposed changes. The file is on `main`; automatic reviewer requests have not
+yet been verified on a ready-for-review pull request. See
 [GitHub's CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
 
 CODEOWNERS does not grant access or enforce an approval requirement by itself.
@@ -55,21 +54,22 @@ a human's **Approve** review.
 ---
 ## Admin activation checklist
 
-An authorized administrator should complete and verify these items later:
+Checked items are confirmed settings. A separate test PR verifies how the rules
+behave; it does not validate any Purview lab.
 
 - [ ] Complete the original repository onboarding process.
 - [ ] Before making the repository public, verify all compliance steps in the Legal client guidance at the bottom of the Legal review tab.
 - [ ] Determine whether additional review or approvals apply to privacy, machine learning, AI, or model content; complete any applicable requirements before publication.
 - [x] Create or identify the real contributor team and verify its direct Write access.
 - [ ] Verify member eligibility, least privilege, and consenting steward records.
-- [ ] Require PRs on `main` with at least one different authorized peer approval.
-- [ ] Dismiss stale approvals when new changes are pushed; verify re-review behavior.
-- [ ] Require the successful **Content checks** job from the content-checks workflow.
-- [ ] Require resolution of review conversations.
-- [ ] Block force pushes and branch deletion; prevent routine bypass, including administrative bypass where supported.
+- [x] Require PRs on `main` with at least one different authorized peer approval.
+- [x] Configure dismissal of stale approvals on new reviewable commits.
+- [x] Require the successful **Content checks** job from GitHub Actions.
+- [x] Require resolution of review conversations.
+- [x] Block force pushes and branch deletion; leave the ruleset bypass list empty.
 - [ ] Review fork-PR approval and Actions settings; use read-only default workflow permissions.
-- [ ] Merge the verified team entry in CODEOWNERS into `main`, then verify automatic review requests on a subsequent ready-for-review pull request.
-- [ ] Verify the controls with an authorized disposable test PR before recording them as active.
+- [ ] Verify that the team named in CODEOWNERS on `main` is requested on a ready-for-review pull request.
+- [ ] Exercise the configured controls, including re-review after a new commit, with an authorized disposable test PR and record the results.
 
 The CODEOWNERS file names the verified contributor team, not a placeholder.
 If enabling required code-owner review, ensure its team membership
@@ -87,14 +87,14 @@ tenant identifiers, screenshots or credentials.
 | --- | --- | --- | --- | --- |
 | Onboarding | Complete | Unverified | Not recorded | None |
 | Contributor team | Dedicated team with Write | Verified: visible team with direct Write, not Admin | 2026-11-09 | GitHub API confirmed the team slug, closed visibility and repository Write grant |
-| Main PR review | One different qualified peer | Unverified | Not recorded | None |
-| Stale approval handling | Dismiss and re-review | Unverified | Not recorded | None |
-| Required checks | Content checks | Unverified | Not recorded | None |
-| Conversations | Resolved before merge | Unverified | Not recorded | None |
-| Force push / deletion | Blocked | Unverified | Not recorded | None |
-| Bypass | No routine bypass | Unverified | Not recorded | None |
-| CODEOWNERS | Request the contributor team for repository-wide review | Team entry proposed; automatic requests unverified | Not recorded | File must reach the base branch before review requests can be verified |
-| Legal review | Address legal review feedback | No further legal questions reported | Not recorded | Legal review feedback received; checklist verification is separate |
+| Main PR review | One different qualified peer | `Protect main` active; one approval required | 2026-12-14 | Effective rules on `main` require a PR; the lab PR reports review required |
+| Stale approval handling | Dismiss and re-review | Configured | 2026-12-14 | Effective PR rule dismisses stale approvals on push; behavior not separately exercised |
+| Required checks | Content checks | Configured | 2026-12-14 | `Content checks` from GitHub Actions is required on `main` |
+| Conversations | Resolved before merge | Configured | 2026-12-14 | Effective PR rule requires review thread resolution |
+| Force push / deletion | Blocked | Configured | 2026-12-14 | Effective rules on `main` block non-fast-forward updates and deletion |
+| Bypass | No routine bypass | No bypass actors | 2026-12-14 | Active ruleset targets the default branch and has an empty bypass list |
+| CODEOWNERS | Request the contributor team for repository-wide review | Team entry on `main`; automatic requests unverified | 2026-12-14 | Base-branch file names the contributor team |
+| Initial release review | Business and legal review | Business approved; legal review passed | 2026-12-14 | Release and repository records confirmed the outcomes for the initial Data Security release |
 | Publication readiness | Verify Legal client guidance and any applicable additional reviews | Unverified | Not recorded | Checklist and applicability of additional reviews have not been verified here |
 
 ---

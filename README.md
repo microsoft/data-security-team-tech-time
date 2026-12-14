@@ -207,37 +207,18 @@ the module table/order, and [START-HERE](START-HERE.md) phases and dependency ma
 ---
 ## Release status
 
-Legal review feedback reported no further legal questions. Before making the
-repository public, verify the **Legal client guidance** checklist at the bottom
-of the Legal review tab. That checklist has not been verified here. Additional
-review or approvals may apply to privacy, machine learning, AI, or model content;
-determine applicability separately.
+The initial Data Security release passed legal review and received business
+approval. The `Protect main` ruleset is active: merging requires one approval
+from someone other than the author, resolved review conversations and a passing
+**Content checks** job. See the [live control record](GOVERNANCE.md#live-control-record)
+for the settings and the [admin checklist](GOVERNANCE.md#admin-activation-checklist)
+for remaining publication checks.
 
-This independent Microsoft repository is not a fork. Raw source documents and
-assets have not been imported. Each lab records in its own provenance section
-which author-owned demo guides it adapted, the recorded permission, and the
-public Microsoft Learn pages it was checked against. Licensing is not disclosure
-authorization. Do not adapt or copy source material until its rights and
-disclosure approvals are recorded.
-
-Before the repository can be made public, an authorized administrator must also
-complete the original repository onboarding process (no setup URL was supplied,
-so locate the approved process rather than guessing one), verify the
-branch-protection items in the [admin checklist](GOVERNANCE.md#admin-activation-checklist),
-and obtain one qualified peer approval for the content.
-
-Live testing is not a release prerequisite. Labs are published as `draft` and
-validated afterwards through [lab test reports](.github/ISSUE_TEMPLATE/lab-test-report.md)
-from Microsoft employees, Microsoft MVPs or customers; see
-[who can validate a lab](GOVERNANCE.md#who-can-validate-a-lab).
-
-The dedicated contributor team's Write access has been verified.
-[CODEOWNERS](.github/CODEOWNERS) will request that team for review once the file
-is on the pull request's base branch, normally `main`. It does not grant access,
-approve changes or enforce merge protections. See
-[review automation](GOVERNANCE.md#what-is-automated) and the
-[admin checklist](GOVERNANCE.md#admin-activation-checklist) for the distinction
-between configured files and verified live controls.
+Release approval and PR review do not mean a lab has been tested. Labs can
+ship as `draft`. Microsoft employees, Microsoft MVPs and customers can run
+one in an authorized test tenant and submit a [lab test report](.github/ISSUE_TEMPLATE/lab-test-report.md).
+A maintainer reviews the result and cleanup before marking the lab
+[`validated`](GOVERNANCE.md#who-can-validate-a-lab).
 
 ---
 ## Licensing
@@ -253,5 +234,6 @@ The [CC BY 4.0 summary](https://creativecommons.org/licenses/by/4.0/) explains
 how to share content: give credit, link to the licence and indicate changes.
 
 Material identified with a separate license or notice remains subject to its
-own terms. Confirm rights and disclosure authorization before adding third-party
-or restricted material.
+own terms. Each adapted lab records its sources and permission to adapt them;
+the raw demo guides are not included. Confirm rights and disclosure authorization
+before adding third-party or restricted material.
