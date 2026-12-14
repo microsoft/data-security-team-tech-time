@@ -42,8 +42,8 @@ silos. The team's visibility and direct Write access were verified before adding
 the rule.
 
 GitHub reads CODEOWNERS from the pull request's **base** branch, not from its
-proposed changes. The file is on `main`; automatic reviewer requests have not
-yet been verified on a ready-for-review pull request. See
+proposed changes. When the draft-labs PR was marked ready, GitHub requested
+the contributor team named on `main`. A request is not an approval. See
 [GitHub's CODEOWNERS documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
 
 CODEOWNERS does not grant access or enforce an approval requirement by itself.
@@ -70,7 +70,7 @@ a lab. Contributors do not need access to the publisher's internal records.
 - [x] Require resolution of review conversations.
 - [x] Block force pushes and branch deletion; leave the ruleset bypass list empty.
 - [ ] Review fork-PR approval and Actions settings; use read-only default workflow permissions.
-- [ ] Verify that the team named in CODEOWNERS on `main` is requested on a ready-for-review pull request.
+- [x] Verify that the team named in CODEOWNERS on `main` is requested on a ready-for-review pull request.
 - [ ] Exercise the configured controls, including re-review after a new commit, with an authorized disposable test PR and record the results.
 
 The CODEOWNERS file names the verified contributor team, not a placeholder.
@@ -95,7 +95,7 @@ tenant identifiers, screenshots or credentials.
 | Conversations | Resolved before merge | Configured | 2026-12-14 | Effective PR rule requires review thread resolution |
 | Force push / deletion | Blocked | Configured | 2026-12-14 | Effective rules on `main` block non-fast-forward updates and deletion |
 | Bypass | No routine bypass | No bypass actors | 2026-12-14 | Active ruleset targets the default branch and has an empty bypass list |
-| CODEOWNERS | Request the contributor team for repository-wide review | Team entry on `main`; automatic requests unverified | 2026-12-14 | Base-branch file names the contributor team |
+| CODEOWNERS | Request the contributor team for repository-wide review | Verified on a ready-for-review PR | 2026-12-14 | No reviewer was requested on the draft; GitHub requested the contributor team when the PR was marked ready |
 | Initial release review | Business and legal review | Business approved; legal review passed | 2026-12-14 | Release and repository records confirmed the outcomes for the initial Data Security release |
 | Publication readiness | Verify Legal client guidance and any applicable additional reviews | Unverified | Not recorded | Checklist and applicability of additional reviews have not been verified here |
 
