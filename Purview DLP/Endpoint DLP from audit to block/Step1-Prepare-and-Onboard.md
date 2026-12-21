@@ -72,16 +72,45 @@ Global Administrator to work around missing permissions.
 
 | Task | Access to arrange |
 | --- | --- |
-| Enable device onboarding and download packages | A Microsoft Entra **Security Administrator** or **Compliance Administrator** performs this setup. Purview-only role assignments do not satisfy device-management permissions. |
+| Enable device onboarding and download onboarding or offboarding packages | A Microsoft Entra **Security Administrator** or **Compliance Administrator** performs this setup and any later offboarding. Purview-only role assignments, including the read-only roles below, do not satisfy these device-management permissions. |
+| View the test device's details and policy sync status | Where the read-only preview is available: the Purview **View-Only Device Management** role for device details, plus DLP policy-read permission, such as **View-Only DLP Compliance Management**, for policy sync. Otherwise, the authorized setup administrator reads the status for you. |
 | Create the Endpoint DLP policy | An authorized policy author with **DLP Compliance Management** through an appropriately scoped role group, or an approved **Information Protection Admins** assignment. Classifier creation and label publishing permissions are not required tasks in this lab. |
 | Inspect Activity explorer | Use a separate **Information Protection Analysts** assignment for the reviewer, or another documented supported assignment. Policy authoring access alone is not proof of explorer access. |
 | Run the onboarding package | Local administrator on the test device, only for setup and later authorized offboarding. |
 | Open and print the samples | The licensed test user's ordinary Windows session, with no administrative role needed for the file operations. |
 
+On 8 December 2026 Microsoft
+[announced read-only device visibility in Microsoft Purview](https://techcommunity.microsoft.com/blog/microsoft-security-blog/least-privilege-device-visibility-in-microsoft-purview/4579218)
+as a preview, with wider availability over the following weeks. It lets the
+existing Purview **View-Only Device Management** role view the list under
+**Settings > Device onboarding > Devices** and open device details. That role
+alone does not show policy sync information; the account also needs DLP
+policy-read permission, such as **View-Only DLP Compliance Management**. The
+read-only roles do not onboard or offboard devices, change device monitoring,
+or create or edit DLP policies, and this lab does not rely on them for
+Activity explorer. The
+[device onboarding permissions](https://learn.microsoft.com/en-us/purview/device-onboarding-overview#permissions)
+on Microsoft Learn still state that device management supports only Microsoft
+Entra roles, so keep the setup route above for every change.
+
+Before requesting anything new, ask the role administrator to check your
+existing effective access in the Purview portal under **Settings > Roles and
+scopes > Role groups**. The announcement lists both read-only roles in the
+default **Compliance Administrator**, **Compliance Data Administrator**,
+**Global Reader**, **Organization Management**, **Security Administrator**,
+**Security Operator** and **Security Reader** Purview role groups, provided the
+group still contains both roles. These are Purview role groups, not the
+similarly named Microsoft Entra roles. If something is missing, request a
+custom Purview role group with only the read-only roles you lack. Do not join a
+broader role group or request a Microsoft Entra role just to read device status.
+
 Before continuing, confirm that you can open **Data loss prevention > Policies** and
 **Data loss prevention > Activity explorer** in the
 [Microsoft Purview portal](https://purview.microsoft.com).
 If a page is unavailable, resolve the entitlement or role issue first.
+If you will read device status yourself, also confirm that **Settings > Device
+onboarding > Devices** opens. Otherwise, record that the setup administrator
+will read it for you.
 
 ---
 ## 1.4 Prepare Windows

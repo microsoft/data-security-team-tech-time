@@ -112,6 +112,23 @@ the configuration and policy-sync details. Keep it online until
 **Configuration status** and **Policy sync status** are **Updated**, and the
 reported last policy-sync time reflects the latest saved policy change.
 
+Read these fields with the access you recorded in
+[Step 1.3](Step1-Prepare-and-Onboard.md#13-confirm-the-access-you-actually-need).
+A missing field is not a sync result. If the device opens but its policy sync
+details or filters are missing, check for DLP policy-read permission, such as
+**View-Only DLP Compliance Management**, before treating it as a sync issue, as
+the
+[read-only device visibility announcement](https://techcommunity.microsoft.com/blog/microsoft-security-blog/least-privilege-device-visibility-in-microsoft-purview/4579218)
+advises. If the device list or details are hidden, or the preview is not
+available in your tenant, ask the already authorized setup administrator to
+verify both statuses and the sync time, and record who checked. Do not add
+roles for yourself. Even with the right permissions, the fields shown depend on
+the data the device has reported, so keep it online.
+
+A displayed **Not updated** or **Not available** is a real status: follow the
+troubleshooting reference below. Either way, the gate does not change. Both
+statuses must show **Updated**, with the latest sync time, before you continue.
+
 The device-list status can take up to two hours to update. Record the actual
 wait; do not assume a fixed sleep proves readiness. After each policy state
 change in this lab, check the current status again.
