@@ -204,6 +204,14 @@ are rejected; use Markdown links instead. Fenced code and inline code examples
 are not link-checked. Symlinks are rejected. Navigation checks verify inclusion,
 not instructional quality or dependency truth.
 
+Checks also hold lab pages to a word budget: 700 words for a landing page and
+600 for a step file. Pages that were longer when the budget was introduced
+keep their recorded size in `tools/word_budget_baseline.json` and may not
+grow past it. If a check reports a page over its limit, cut before you add.
+After shortening a page, run `python tools/validate_content.py --tighten-budgets`
+to lower its recorded size. That command never raises a limit or adds a page;
+do not edit the baseline by hand to make room.
+
 Use ATX headings (`#`, `##`, and so on), single-line link/reference destinations,
 plain link labels (no nested linked images), and pipe tables as in the example.
 Reference links can use full, collapsed or defined shortcut forms. The root tree

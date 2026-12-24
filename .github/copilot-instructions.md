@@ -1,28 +1,68 @@
 # Repository authoring guidance
 
-Read README.md, START-HERE.md, CONTRIBUTING.md and GOVERNANCE.md before editing.
-Preserve the thirteen module names, including Purview DSPM, and the additional
-Lab Foundations area.
-Draft labs exist in several modules (see the root catalogue); modules without
-labs remain Planned / None. Every lab stays `draft` until authorized live
-execution and cleanup are recorded. Templates are authoring examples, not labs.
-Do not invent product acronym expansions, tested results, stewards or consent.
+## Who reads this
 
-Follow the landing/step contracts in CONTRIBUTING.md and the example under
-templates/Lab Authoring. Explain why, expected evidence, least privilege, licensing,
-nonproduction authorization, costs, waits, cleanup and charge avoidance.
-Use synthetic data only. Keep lifecycle/provenance portable within each lab.
-Do not copy restricted source content or claim publication/MIT approval.
-Do not link Sources folders, create decorative empty asset folders, or invent URLs.
-Encode spaces and parentheses in relative Markdown destinations.
+A data security practitioner who knows what DLP, labeling and retention are for
+but has little to practise on: perhaps one trial or test tenant, limited time,
+and no colleague to ask. They decide in the first screen whether a lab is worth
+an hour. Every page is written for that reader, not for a reviewer or an auditor.
 
-For every lab addition update root catalogue, lab ToC and tree child node,
-module table and suggested order, and START-HERE phase row and dependency map.
-Use reciprocal prerequisite links and reuse end-to-end instructions by linking.
-Run python tools/validate_content.py. Passing content checks is not product
-validation. Report validation limits honestly.
+## What good looks like
 
-No deployment workflows, credentials, elevated PR execution or blanket Admin.
-Do not add placeholder CODEOWNERS or claim documented controls are live.
-Use a PR for every change to `main`. Peer approval is optional; the required
-content check must pass and review conversations must be resolved before merge.
+- The learner can finish a lab by reading only the numbered steps and the
+  tables. Everything else is optional depth.
+- Each page says something once. Shared safety rules live in Lab Foundations
+  and are linked, not restated.
+- Adding a sentence means removing one. If a page is over its budget in
+  `.github/instructions/labs.instructions.md`, cut before you add.
+
+## Writing rules for every Markdown file
+
+- Lead with the action or the answer. Background follows, or is cut.
+- One idea per sentence, about twenty words. No semicolon chains.
+- State a documented fact plainly and link the source inline. Do not narrate
+  the attribution ("Learn says", "Learn states", "Learn explains").
+- Write "you" and imperative verbs. No first-person field anecdotes: only a
+  human author adds those. Never invent one.
+- US spelling throughout, to match the product UI and Microsoft Learn
+  (license, labeling, authorized, catalog).
+- No em or en dashes in prose. The dash in lab and step titles is fixed by the
+  contract and is the only exception.
+- Banned filler: "it is important to note", "keep in mind", "as mentioned",
+  "in order to", "this matters", "robust", "seamless", "leverage".
+- Reference text states what is true today. Change history belongs in the
+  pull request, not on the page ("now", "no longer", "has been updated").
+
+## Facts and honesty
+
+- Do not invent product acronym expansions, URLs, tested results, stewards or
+  consent. If you cannot verify a portal path against current public Microsoft
+  Learn documentation, say so in the pull request description, not on the page.
+- Every lab stays `draft` until an authorized live run and its cleanup are
+  recorded. State that once per lab, in the lab card. Do not repeat it in
+  steps, callouts or module indexes.
+- Synthetic data only. Do not copy restricted source content. Do not link
+  `Sources/` folders or create empty asset folders.
+
+## Repository mechanics
+
+- Preserve the thirteen module names and the Lab Foundations area. Modules
+  without labs remain Planned / None. Templates are authoring examples, not labs.
+- Follow the landing and step contracts in CONTRIBUTING.md and the example
+  under `templates/Lab Authoring`.
+- For every lab addition update the root catalogue, lab table and tree, the
+  module table and suggested order, and the START-HERE phase row and map.
+  Encode spaces and parentheses in relative links.
+- Run `python tools/validate_content.py`. Passing checks is not product
+  validation.
+- Content checks fail when a lab page exceeds its word limit. Cut to get under
+  it. Never raise a number in `tools/word_budget_baseline.json`. After
+  shortening a page, run `python tools/validate_content.py --tighten-budgets`.
+- Use a pull request for every change to `main`. No deployment workflows,
+  credentials, elevated PR execution, placeholder CODEOWNERS or blanket Admin.
+
+## Before you open a pull request
+
+Report in the description: the word count of each changed lab page against
+its budget, what you cut to make room for what you added, and anything you
+could not verify.
