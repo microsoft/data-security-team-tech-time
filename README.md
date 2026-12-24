@@ -173,7 +173,8 @@ separate from the thirteen product and scenario modules.
 |       `-- Step3-Cleanup.md
 |-- tools/
 |   |-- validate_content.py
-|   `-- test_validate_content.py
+|   |-- test_validate_content.py
+|   `-- word_budget_baseline.json
 `-- .github/
     |-- CODEOWNERS
     |-- copilot-instructions.md
@@ -182,6 +183,10 @@ separate from the thirteen product and scenario modules.
     |   |-- lab-proposal.md
     |   |-- broken-lab.md
     |   `-- lab-test-report.md
+    |-- instructions/
+    |   `-- labs.instructions.md
+    |-- prompts/
+    |   `-- tighten-lab.prompt.md
     `-- workflows/
         `-- content-checks.yml
 ```

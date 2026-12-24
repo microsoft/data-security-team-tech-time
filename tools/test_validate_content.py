@@ -7,7 +7,8 @@ import unittest
 import re
 from unittest.mock import patch
 
-from validate_content import AREAS, MODULES, Validator, headings, links, prose, slug, tree_paths, windows_name_error
+from validate_content import (AREAS, BUDGET_FILE, LANDING_BUDGET, MODULES, STEP_BUDGET, Validator, headings,
+                              links, prose, slug, tree_paths, windows_name_error, word_count)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -247,6 +248,74 @@ class RepositoryTests(unittest.TestCase):
 
     def test_current_scaffold_passes(self):
         self.assertEqual(Validator(ROOT).run(), [])
+
+    def test_current_scaffold_enforces_word_budgets(self):
+        validator = Validator(ROOT)
+        validator.inventory()
+        validator.load_allowances()
+        self.assertIsNotNone(validator.allowances, f"{BUDGET_FILE} must exist so budgets stay enforced")
+
+    def budget_validator(self, allowances):
+        self.add_sample_lab()
+        validator = Validator(self.root)
+        validator.inventory()
+        validator.allowances = allowances
+        return validator
+
+    def test_word_budgets_are_skipped_without_a_baseline(self):
+        validator = self.budget_validator(None)
+        validator.budgets()
+        self.assertEqual(validator.errors, [])
+
+    def test_page_over_budget_without_allowance_fails(self):
+        landing = "Purview DLP/Example Lab/README.md"
+        validator = self.budget_validator({})
+        self.assertGreater(word_count(validator.docs[landing]), LANDING_BUDGET)
+        validator.budgets()
+        self.assertEqual(len(validator.errors), 1, validator.errors)
+        self.assertIn(f"{landing}: ", validator.errors[0])
+        self.assertIn(f"(budget {LANDING_BUDGET}); cut before adding", validator.errors[0])
+
+    def test_allowance_permits_current_size_but_not_growth(self):
+        landing = "Purview DLP/Example Lab/README.md"
+        validator = self.budget_validator({})
+        words = word_count(validator.docs[landing])
+        validator.allowances = {landing: words}
+        validator.budgets()
+        self.assertEqual(validator.errors, [])
+        validator.docs[landing] += "\nOne more sentence.\n"
+        validator.budgets()
+        self.assertTrue(any(f"exceeds the {words}-word limit" in e for e in validator.errors), validator.errors)
+
+    def test_step_budget_and_stray_allowance_fail(self):
+        step = "Purview DLP/Example Lab/Step1-Plan.md"
+        validator = self.budget_validator({"Purview DLP/README.md": 900})
+        validator.docs[step] += "word " * STEP_BUDGET
+        validator.budgets()
+        self.assertTrue(any(e.startswith(f"{step}: ") and f"(budget {STEP_BUDGET})" in e for e in validator.errors))
+        self.assertTrue(any("not a lab page: Purview DLP/README.md" in e for e in validator.errors))
+
+    def test_tightening_only_lowers_or_removes_allowances(self):
+        landing = "Purview DLP/Example Lab/README.md"
+        step = "Purview DLP/Example Lab/Step1-Plan.md"
+        validator = self.budget_validator({})
+        words = word_count(validator.docs[landing])
+        validator.allowances = {landing: words + 500, step: 900, "Purview DLP/README.md": 900}
+        self.assertEqual(validator.tightened_allowances(), {landing: words})
+        validator.allowances = {landing: words - 10}
+        self.assertEqual(validator.tightened_allowances(), {landing: words - 10})
+        validator.allowances = {}
+        self.assertEqual(validator.tightened_allowances(), {})
+
+    def test_malformed_baseline_fails(self):
+        (self.root / "tools").mkdir()
+        for content in ("not json", "[]", '{"Purview DLP/Example Lab/README.md": "many"}', '{"a/b/README.md": 0}'):
+            with self.subTest(content=content):
+                (self.root / BUDGET_FILE).write_text(content, encoding="utf-8")
+                validator = Validator(self.root)
+                validator.load_allowances()
+                self.assertTrue(any(e.startswith(BUDGET_FILE) for e in validator.errors), validator.errors)
+                self.assertIsNone(validator.allowances)
 
     def test_navigation_fixture_passes(self):
         self.assertEqual(Validator(self.root).run(), [])

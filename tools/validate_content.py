@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 from pathlib import Path
 import re
@@ -36,6 +37,9 @@ LANDING_HEADINGS = [
     "How to use this guide",
     "Key references",
 ]
+LANDING_BUDGET = 700
+STEP_BUDGET = 600
+BUDGET_FILE = "tools/word_budget_baseline.json"
 STEP_NAME = re.compile(r"Step([1-9]\d*)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.md")
 RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9\u00b9\u00b2\u00b3]|LPT[1-9\u00b9\u00b2\u00b3])(?:\.|$)", re.I)
 
@@ -46,6 +50,11 @@ def windows_name_error(name: str) -> bool:
         or re.search(r'[<>:"/\\|?*\x00-\x1f]', name)
         or RESERVED.match(name)
     )
+
+
+def word_count(text: str) -> int:
+    """Whitespace-separated tokens. `wc -w` can report slightly fewer for symbol-only tokens."""
+    return len(text.split())
 
 
 def mask(text: str) -> str:
@@ -211,6 +220,7 @@ class Validator:
         self.files: set[str] = set()
         self.dirs: set[str] = set()
         self.docs: dict[str, str] = {}
+        self.allowances: dict[str, int] | None = None
 
     def error(self, path: str, message: str) -> None:
         self.errors.append(f"{path}: {message}")
@@ -444,16 +454,90 @@ class Validator:
         for target in re.findall(r'^\s*click \w+ "([^"]+)"', start, re.M):
             self.link("START-HERE.md", target)
 
+    def load_allowances(self) -> None:
+        """Budgets are enforced only where the baseline file exists."""
+        path = self.root / BUDGET_FILE
+        if not path.is_file():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, UnicodeError):
+            self.error(BUDGET_FILE, "word budget baseline must be valid UTF-8 JSON")
+            return
+        valid = isinstance(data, dict) and all(
+            isinstance(key, str) and isinstance(value, int) and not isinstance(value, bool) and value > 0
+            for key, value in data.items())
+        self.require(valid, BUDGET_FILE, "word budget baseline must map lab page paths to positive word counts")
+        if valid:
+            self.allowances = data
+
+    def lab_pages(self) -> dict[str, int]:
+        """Lab landing and step pages in module areas, with the budget for each."""
+        pages = {}
+        for path in sorted(self.docs):
+            parts = path.split("/")
+            if len(parts) != 3 or parts[0] not in AREAS:
+                continue
+            if parts[2] == "README.md":
+                pages[path] = LANDING_BUDGET
+            elif STEP_NAME.fullmatch(parts[2]):
+                pages[path] = STEP_BUDGET
+        return pages
+
+    def budgets(self) -> None:
+        """A page may not exceed its budget, or its recorded allowance if that is higher."""
+        if self.allowances is None:
+            return
+        pages = self.lab_pages()
+        for path, budget in pages.items():
+            words = word_count(self.docs[path])
+            limit = max(budget, self.allowances.get(path, 0))
+            self.require(words <= limit, path,
+                         f"{words} words exceeds the {limit}-word limit (budget {budget}); cut before adding")
+        for path in self.allowances:
+            self.require(path in pages, BUDGET_FILE, f"allowance for a page that is not a lab page: {path}")
+
+    def tightened_allowances(self) -> dict[str, int]:
+        """Lower each allowance to the current count; never raise one or add one."""
+        pages = self.lab_pages()
+        result = {}
+        for path, allowance in (self.allowances or {}).items():
+            if path not in pages:
+                continue
+            words = min(allowance, word_count(self.docs[path]))
+            if words > pages[path]:
+                result[path] = words
+        return dict(sorted(result.items()))
+
     def run(self) -> list[str]:
         self.inventory()
+        self.load_allowances()
         self.markdown()
         self.catalogue()
         self.lab("templates/Lab Authoring")
+        self.budgets()
         return self.errors
+
+
+def tighten(root: Path) -> int:
+    validator = Validator(root)
+    validator.inventory()
+    validator.load_allowances()
+    if validator.allowances is None:
+        print(f"No usable {BUDGET_FILE}; nothing to tighten.", file=sys.stderr)
+        return 1
+    tightened = validator.tightened_allowances()
+    lowered = sum(1 for path, words in tightened.items() if words < validator.allowances[path])
+    removed = len(validator.allowances) - len(tightened)
+    (root / BUDGET_FILE).write_text(json.dumps(tightened, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Word budget baseline tightened: {lowered} lowered, {removed} removed, {len(tightened)} remaining.")
+    return 0
 
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
+    if sys.argv[1:] == ["--tighten-budgets"]:
+        return tighten(root)
     suite = unittest.defaultTestLoader.discover(str(root / "tools"), pattern="test_validate_content.py")
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     validator = Validator(root)
